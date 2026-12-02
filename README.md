@@ -324,6 +324,8 @@ The composition, the recall-law curve, and the organ kernels are this project's 
 
 Powered by the Konomi architecture, created by Thomas Frumkin.
 
+Draws on Distributed Synthetic Intelligence (DSI): Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. Open Defensive Prior Art (Creative Commons).
+
 Supplied by [AI Native Solutions](https://www.ai-nativesolutions.com) (start through the site); support, SLA, warranty and liability
 are agreed per deployment. MIT, and it keeps running without us.
 

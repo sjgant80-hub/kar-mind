@@ -65,6 +65,8 @@ Supplied by AI Native Solutions (https://www.ai-nativesolutions.com); MIT; it ke
   the durable write-ahead-log persistence is shaped after.
 - Thomas Frumkin — Konomi / MianoCube: the cube/database-split method the stack forks from.
 
+Draws on Distributed Synthetic Intelligence (DSI): Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. Open Defensive Prior Art (Creative Commons).
+
 ## Links
 - Repository: https://github.com/sjgant80-hub/kar-mind
 - README: https://github.com/sjgant80-hub/kar-mind#readme
