@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { homedir, tmpdir } from 'node:os';
 import { cortexArgs, readReply, cleanEnv } from '../controller.mjs';
 
-export const MODEL = process.env.KAR_CORTEX_MODEL || 'claude-opus-4-8';   // the newest the installed CLI serves on the login
+export const MODEL = process.env.KAR_CORTEX_MODEL || 'claude-haiku-5-5';   // the smallest Claude for the dream idea (a short JSON idea, the last rung after local and free models; Simon 8 Dec: Opus only for Opus jobs)
 const OAUTH = join(homedir(), '.si-didy', 'kar-oauth.token');
 export const OUTPUT_CAP = 4000;
 const ROOM = process.platform === 'win32' ? 'C:\\tmp\\kar-cortex' : join(tmpdir(), 'kar-cortex');
