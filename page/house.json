@@ -1,0 +1,73 @@
+{
+ "name": "Kar",
+ "title": "Kar · an AI mind that runs the whole company",
+ "light": true,
+ "description": "Kar remembers everything, picks the right brain for each job and works through the night. Only its owner can publish or spend.",
+ "eyebrow": "Kar · the mind of the estate",
+ "h1": "An AI mind that <em>runs the whole company.</em>",
+ "sub": "Kar remembers everything, picks the right brain for each job and works through the night. 30 of 30 jobs sent to the right place. Only its owner can publish or spend.",
+ "button": "Give it a job",
+ "go": "#glass-wrap",
+ "claim": "The same AI, with a memory. <b>From 0 to 19.</b>",
+ "use": "Give Kar a job. <b>See which brain it picks.</b>",
+ "stats": [
+  {
+   "n": "<span class=\"was\">0</span><span class=\"arrow\">→</span><span class=\"now\">19</span>",
+   "lab": "of 20 questions about the business answered right, <b>once its memory was on</b>.",
+   "src": "README.md",
+   "what": "every question"
+  },
+  {
+   "n": "30 of 30",
+   "lab": "jobs sent to <b>the right brain</b>.",
+   "src": "README.md",
+   "what": "every job"
+  },
+  {
+   "n": "0",
+   "lab": "things it can publish or buy <b>on its own</b>.",
+   "src": "#controller",
+   "what": "how it is locked"
+  }
+ ],
+ "lift": [
+  "route-demo",
+  "wall-demo",
+  "cost-demo"
+ ],
+ "glass": [],
+ "titles": {},
+ "css": "",
+ "steps": [
+  "Type a job in the box and press the button.",
+  "Kar tells you which brain does it: plain code, the small AI at home, or the big one.",
+  "Try the spending wall and the cost sheet with your own numbers."
+ ],
+ "stack": [
+  {
+   "name": "The controller",
+   "line": "Sends each job to the cheapest brain that can do it."
+  },
+  {
+   "name": "The memory",
+   "line": "What was built, what changed and what is next, kept for good."
+  },
+  {
+   "name": "The wall",
+   "line": "A nightly limit on spending that Kar cannot lift."
+  },
+  {
+   "name": "The key",
+   "line": "Publishing and buying wait for the owner."
+  },
+  {
+   "name": "The line",
+   "line": "Kar and a second AI agent share one log and check on each other."
+  }
+ ],
+ "record": [
+  "<b>The controller:</b> 6 of 7 claims held. The seventh is <span class=\"bad\">red</span>: a set limit on turns was passed, 2 against 1.",
+  "<b>The memory:</b> 0 of 20 right without it, 14 when first switched on, 19 after the fix, and 8 of 10 on new questions.",
+  "<b>The night wall</b> let 3 of 6 expensive calls through and stopped the rest, as set."
+ ]
+}

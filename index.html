@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kar-mind</title>
-<meta name="description" content="A persistent, autonomous cognitive stack that composes verified memory organs into one runnable system — and structurally cannot publish or spend. No LLM judge; every check is deterministic.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kar · an AI mind that runs the whole company</title>
+<meta name="description" content="Kar remembers everything, picks the right brain for each job and works through the night. Only its owner can publish or spend.">
 <link rel="canonical" href="https://sjgant80-hub.github.io/kar-mind/">
 <link rel="icon" href="data:,">
 <meta property="og:title" content="kar-mind">
@@ -47,99 +47,307 @@
 }
 </script>
 <style>
-:root {
-  --bg: #fbfbfa; --fg: #1a1a19; --muted: #605d57; --line: #e4e2dc;
-  --card: #ffffff; --accent: #3d5a45; --code-bg: #f2f1ec;
-}
-:root:not([data-theme="light"]) { }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #16171a; --fg: #e8e7e3; --muted: #a2a09a; --line: #2c2e33;
-    --card: #1d1f23; --accent: #8fb89a; --code-bg: #22242a;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #16171a; --fg: #e8e7e3; --muted: #a2a09a; --line: #2c2e33;
-  --card: #1d1f23; --accent: #8fb89a; --code-bg: #22242a;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-.wrap { max-width: 760px; margin: 0 auto; padding: 48px 16px 80px; }
-header { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 32px; }
-h1 { font-size: 2rem; margin: 0 0 8px; letter-spacing: -0.02em; }
-.tagline { font-size: 1.15rem; color: var(--muted); margin: 0; }
-h2 { font-size: 1.2rem; margin: 36px 0 12px; letter-spacing: -0.01em; }
-p { margin: 0 0 14px; }
-a { color: var(--accent); }
-ul { padding-left: 20px; }
-li { margin: 4px 0; }
-code { background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-pre { background: var(--code-bg); padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
-pre code { background: none; padding: 0; }
-.wall { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--card); border-radius: 8px; padding: 16px 18px; margin: 20px 0; }
-.muted { color: var(--muted); font-size: 0.9rem; }
-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
-.organs li b { color: var(--fg); }
-.on { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--card); border-radius: 8px; padding: 18px 18px 6px; margin: 0 0 28px; }
-.on ol { padding-left: 20px; }
-h3 { font-size: 1rem; margin: 22px 0 8px; }
-.scroll { overflow-x: auto; margin: 10px 0 14px; }
-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-th { text-align: left; color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: .04em; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); }
-td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
-table.wide td { white-space: normal; }
-.start { font-size: .9rem; color: var(--muted); margin: -16px 0 24px; }
-.demo { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 14px; margin: 12px 0 18px; }
-.row { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
-.row input { flex: 1 1 220px; min-width: 0; }
-input { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
-button { font: inherit; cursor: pointer; border-radius: 6px; padding: 8px 14px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); }
-button.ghost { background: transparent; color: var(--accent); }
-.chip { font-size: .82rem; padding: 4px 10px; border-radius: 999px; margin: 6px 6px 0 0; border: 1px solid var(--line); background: transparent; color: var(--fg); }
-button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.out { margin: 10px 0 0; min-height: 1.6em; }
-.out p { margin: 0 0 6px; }
-.tier { display: inline-block; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--accent); color: var(--accent); margin-right: 8px; }
-.bar { height: 10px; border-radius: 5px; background: var(--code-bg); overflow: hidden; }
-.bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
-.log { margin: 8px 0 0; font-size: .9rem; }
-.log .refused { color: var(--muted); }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
-.grid label { display: flex; flex-direction: column; font-size: .82rem; color: var(--muted); gap: 4px; }
-.diagram { width: 100%; min-width: 460px; height: auto; margin: 8px 0 12px; display: block; }
-.d-box { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
-.d-acc { stroke: var(--accent); }
-.d-line { stroke: var(--muted); stroke-width: 1.5; fill: none; }
-.d-dash { stroke-dasharray: 5 4; }
-.d-head { fill: var(--muted); }
-.d-t { fill: var(--fg); font-size: 15px; text-anchor: middle; }
-.d-b { font-weight: 600; }
-.d-s { fill: var(--muted); font-size: 12.5px; text-anchor: middle; }
-.lede { font-size: 1.05rem; }
-.glance { font-size: .95rem; color: var(--muted); border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; margin: 14px 0 6px; }
-.glance b { color: var(--fg); }
-textarea { font: .82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100%; resize: vertical; margin: 6px 0 4px; }
-textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-pre.out { white-space: pre-wrap; word-break: break-word; margin: 10px 0; }
-pre.out:empty { display: none; }
-.grid.cols2 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-th.num, td.num { text-align: right; white-space: nowrap; }
-tr.own td { font-weight: 600; }
-.win { color: var(--accent); }
-table.blueprint td:first-child { white-space: nowrap; }
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+/* the old page's own styles, for its own content only */
+.legacy{--bg: #fbfbfa; --fg: #1a1a19; --muted: #605d57; --line: #e4e2dc; --card: #ffffff; --accent: #3d5a45; --code-bg: #f2f1ec;}
+.legacy{--bg: #16171a; --fg: #e8e7e3; --muted: #a2a09a; --line: #2c2e33; --card: #1d1f23; --accent: #8fb89a; --code-bg: #22242a;}
+.legacy .wrap{max-width: 760px; margin: 0 auto; padding: 48px 16px 80px;}
+.legacy .tagline{font-size: 1.15rem; color: var(--muted); margin: 0;}
+.legacy h2{font-size: 1.2rem; margin: 36px 0 12px; letter-spacing: -0.01em;}
+.legacy p{margin: 0 0 14px;}
+.legacy a{color: var(--accent);}
+.legacy ul{padding-left: 20px;}
+.legacy li{margin: 4px 0;}
+.legacy code{background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;}
+.legacy pre{background: var(--code-bg); padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5;}
+.legacy pre code{background: none; padding: 0;}
+.legacy .wall{border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--card); border-radius: 8px; padding: 16px 18px; margin: 20px 0;}
+.legacy .muted{color: var(--muted); font-size: 0.9rem;}
+.legacy .organs li b{color: var(--fg);}
+.legacy .on{border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--card); border-radius: 8px; padding: 18px 18px 6px; margin: 0 0 28px;}
+.legacy .on ol{padding-left: 20px;}
+.legacy h3{font-size: 1rem; margin: 22px 0 8px;}
+.legacy .scroll{overflow-x: auto; margin: 10px 0 14px;}
+.legacy table{width: 100%; border-collapse: collapse; font-size: 0.88rem;}
+.legacy th{text-align: left; color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: .04em; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line);}
+.legacy td{padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top;}
+.legacy td:nth-child(2),.legacy td:nth-child(3){white-space: nowrap;}
+.legacy table.wide td{white-space: normal;}
+.legacy .start{font-size: .9rem; color: var(--muted); margin: -16px 0 24px;}
+.legacy .demo{border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 14px; margin: 12px 0 18px;}
+.legacy .row{display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0;}
+.legacy .row input{flex: 1 1 220px; min-width: 0;}
+.legacy input{font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px;}
+.legacy button{font: inherit; cursor: pointer; border-radius: 6px; padding: 8px 14px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg);}
+.legacy button.ghost{background: transparent; color: var(--accent);}
+.legacy .chip{font-size: .82rem; padding: 4px 10px; border-radius: 999px; margin: 6px 6px 0 0; border: 1px solid var(--line); background: transparent; color: var(--fg);}
+.legacy button:focus-visible,.legacy input:focus-visible{outline: 2px solid var(--accent); outline-offset: 2px;}
+.legacy .out{margin: 10px 0 0; min-height: 1.6em;}
+.legacy .out p{margin: 0 0 6px;}
+.legacy .tier{display: inline-block; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--accent); color: var(--accent); margin-right: 8px;}
+.legacy .bar{height: 10px; border-radius: 5px; background: var(--code-bg); overflow: hidden;}
+.legacy .bar span{display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s;}
+.legacy .log{margin: 8px 0 0; font-size: .9rem;}
+.legacy .log .refused{color: var(--muted);}
+.legacy .grid{display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;}
+.legacy .grid label{display: flex; flex-direction: column; font-size: .82rem; color: var(--muted); gap: 4px;}
+.legacy .diagram{width: 100%; min-width: 460px; height: auto; margin: 8px 0 12px; display: block;}
+.legacy .d-box{fill: var(--card); stroke: var(--line); stroke-width: 1.5;}
+.legacy .d-acc{stroke: var(--accent);}
+.legacy .d-line{stroke: var(--muted); stroke-width: 1.5; fill: none;}
+.legacy .d-dash{stroke-dasharray: 5 4;}
+.legacy .d-head{fill: var(--muted);}
+.legacy .d-t{fill: var(--fg); font-size: 15px; text-anchor: middle;}
+.legacy .d-b{font-weight: 600;}
+.legacy .d-s{fill: var(--muted); font-size: 12.5px; text-anchor: middle;}
+.legacy .lede{font-size: 1.05rem;}
+.legacy .glance{font-size: .95rem; color: var(--muted); border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; margin: 14px 0 6px;}
+.legacy .glance b{color: var(--fg);}
+.legacy textarea{font: .82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100%; resize: vertical; margin: 6px 0 4px;}
+.legacy textarea:focus-visible{outline: 2px solid var(--accent); outline-offset: 2px;}
+.legacy pre.out{white-space: pre-wrap; word-break: break-word; margin: 10px 0;}
+.legacy pre.out:empty{display: none;}
+.legacy .grid.cols2{grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));}
+.legacy th.num,.legacy td.num{text-align: right; white-space: nowrap;}
+.legacy tr.own td{font-weight: 600;}
+.legacy .win{color: var(--accent);}
+.legacy table.blueprint td:first-child{white-space: nowrap;}
+:root{--fg:#eaf3f8;--card:#08141f;--accent:#49e8c8;--code-bg:#040b13}
+.legacy{--bg:#040b13;--fg:#eaf3f8;--muted:#a9bac7;--line:rgba(174,190,203,.16);--card:#08141f;--accent:#49e8c8;--code-bg:#040b13}
+.steps-now{margin:0;padding-left:1.2em;color:var(--soft)}.steps-now li{margin:.4em 0}
+.proof .glass{text-align:left}.proof .claim{margin-inline:auto}.legacy{overflow-wrap:anywhere}.legacy table{max-width:100%}.legacy pre{white-space:pre-wrap}
+.legacy h2,.legacy h3{color:#eaf3f8}
+details.fold{border:1px solid rgba(174,190,203,.14);border-radius:12px;margin:10px 0;background:rgba(8,19,32,.6)}
+details.fold>summary{padding:14px 16px;cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.fold>.legacy{padding:0 16px 16px;overflow-x:auto}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <h1>kar-mind</h1>
-  <p class="tagline">A persistent, autonomous cognitive stack that composes verified memory organs into one runnable system — and structurally cannot publish or spend.</p>
+<main id="top">
+<header class="hero">
+  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one part of this build."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow reveal">Kar · the mind of the estate</p>
+    <h1>An AI mind that <em>runs the whole company.</em></h1>
+    <p class="lede reveal">Kar remembers everything, picks the right brain for each job and works through the night. 30 of 30 jobs sent to the right place. Only its owner can publish or spend.</p>
+    <div class="cta"><a class="btn primary" href="#glass-wrap">Give it a job</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Each lit face is one part of it · point at the crystal</p>
 </header>
-
-<nav class="start" aria-label="On this page"><b>On this page:</b> <a href="#start">start here</a> · <a href="#how">how it works</a> · <a href="#controller">the controller</a> · <a href="#grok">the line to Grok</a> · <a href="#brain">the brain</a> · <a href="#organs">the organs</a> · <a href="#blueprint">the blueprint</a> · <a href="#business">for a business</a> · <a href="#paper">the paper</a> · <a href="#run">run it</a></nav>
-
-<section class="on" id="what">
+<section class="pad" id="what-it-did"><div class="wrap">
+  <p class="kline reveal">What it did</p>
+  <h2 class="claim reveal">The same AI, with a memory. <b>From 0 to 19.</b></h2>
+  <div class="stats"><div class="stat reveal"><div class="n"><span class="was">0</span><span class="arrow">→</span><span class="now">19</span></div><div class="lab">of 20 questions about the business answered right, <b>once its memory was on</b>.</div><a class="src" href="README.md">every question</a></div><div class="stat reveal"><div class="n">30 of 30</div><div class="lab">jobs sent to <b>the right brain</b>.</div><a class="src" href="README.md">every job</a></div><div class="stat reveal"><div class="n">0</div><div class="lab">things it can publish or buy <b>on its own</b>.</div><a class="src" href="#controller">how it is locked</a></div></div>
+</div></section>
+<section class="pad proof" id="glass-wrap"><div class="wrap">
+  <p class="kline reveal">Use it now, right here</p>
+  <h2 class="claim reveal">Give Kar a job. <b>See which brain it picks.</b></h2>
+  <div class="glass"><div class="legacy"><div class="demo" id="route-demo">
+  <label for="job"><b>1 · A job, in plain words</b></label>
+  <div class="row"><input id="job" type="text" value="propose tonight's build idea" autocomplete="off" spellcheck="false"><button id="route-btn" type="button">Route</button></div>
+  <div class="chips" aria-label="Example jobs">
+    <button type="button" class="chip">run the witness gate on light/codec.mjs</button>
+    <button type="button" class="chip">summarise last night's ledger in two lines</button>
+    <button type="button" class="chip">design the signalling step for the two-laptop mesh</button>
+    <button type="button" class="chip">frobnicate the build cache</button>
+  </div>
+  <p id="route-out" class="out" aria-live="polite"></p>
+</div>
+<div class="demo" id="wall-demo">
+  <p style="margin:0 0 8px"><b>2 · One night's wall.</b> Budget <b>100,000</b> tokens; each frontier call reserves its whole ceiling of <b>30,000</b> before it is made.</p>
+  <div class="bar" role="img" aria-label="Tonight's frontier budget, spent and left"><span id="wall-bar"></span></div>
+  <p id="wall-left" class="muted" style="margin:6px 0 10px"></p>
+  <div class="row"><button id="ask-btn" type="button">Ask for a frontier call</button><button id="night-btn" type="button" class="ghost">Next night</button></div>
+  <ol id="wall-log" class="log" aria-live="polite"></ol>
+</div>
+<div class="demo" id="cost-demo">
+  <details class="fold"><summary>How this works</summary><p style="margin:0 0 8px"><b>3 · Your jobs.</b> How many AI jobs a month, how a typical set of them splits (it starts at the sealed thirty), the nightly frontier budget, and the ceiling each frontier call reserves (the sealed wall test reserved 30,000 a call).</p></details>
+  <div class="grid">
+    <label>nightly budget (tokens)<input id="c-night" type="number" min="0" step="1000" value="100000"></label>
+    <label>each call's ceiling (tokens)<input id="c-ceil" type="number" min="1" step="1000" value="30000"></label>
+    <label>jobs a month<input id="c-jobs" type="number" min="1" step="1" value="1000"></label>
+    <label>organ jobs<input id="c-det" type="number" min="0" step="1"></label>
+    <label>wording jobs<input id="c-loc" type="number" min="0" step="1"></label>
+    <label>judgement jobs<input id="c-fro" type="number" min="0" step="1"></label>
+  </div>
+  <div id="cost-out" class="out" aria-live="polite"></div>
+</div></div></div>
+</div></section>
+<section class="pad alt" id="start-here"><div class="wrap">
+  <p class="kline reveal">Start here</p>
+  <ol class="steps-now reveal"><li>Type a job in the box and press the button.</li><li>Kar tells you which brain does it: plain code, the small AI at home, or the big one.</li><li>Try the spending wall and the cost sheet with your own numbers.</li></ol>
+</div></section>
+<section class="pad" id="built-from"><div class="wrap">
+  <p class="kline reveal">How it is built</p>
+  <h2 class="claim reveal">Small cubes that click together. <b>One job each.</b></h2>
+  <div class="stack reveal">
+      <div class="srow"><div class="d">01</div><div class="nm"><b>The controller</b><span>Sends each job to the cheapest brain that can do it.</span><span class="tag cy">tested</span></div></div>
+      <div class="srow"><div class="d">02</div><div class="nm"><b>The memory</b><span>What was built, what changed and what is next, kept for good.</span><span class="tag cy">tested</span></div></div>
+      <div class="srow"><div class="d">03</div><div class="nm"><b>The wall</b><span>A nightly limit on spending that Kar cannot lift.</span><span class="tag cy">tested</span></div></div>
+      <div class="srow"><div class="d">04</div><div class="nm"><b>The key</b><span>Publishing and buying wait for the owner.</span><span class="tag cy">tested</span></div></div>
+      <div class="srow"><div class="d">05</div><div class="nm"><b>The line</b><span>Kar and a second AI agent share one log and check on each other.</span><span class="tag cy">tested</span></div></div></div>
+  <p class="cap" style="margin-top:16px">Powered by the Konomi architecture, created by Thomas Frumkin. DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
+</div></section>
+<section class="pad alt" id="go-deeper"><div class="wrap">
+  <p class="kline reveal">Go deeper</p>
+  <details class="fold"><summary>What it is, in plain words</summary><div class="legacy"><section class="on" id="what">
 <h2 style="margin-top:0">What it is, in plain words</h2>
 <p class="lede">kar-mind is the working mind of Kar, the AI that runs one owner’s estate of programs, models and pages. It does three jobs, each one plain, tested code you can read:</p>
 <ul>
@@ -149,9 +357,9 @@ table.blueprint td:first-child { white-space: nowrap; }
 </ul>
 <p>Under all three is a small memory engine that writes every change to a sealed journal on disk, rebuilds itself whole after a restart, and has no way to publish or spend anything on its own.</p>
 <p class="muted">This is that owner’s working system, opened up: where the page says “Simon”, it means him, and where it says “this laptop”, his machine. Every measurement on it was run there, on his estate.</p>
-<!-- ⟦GLANCE-BEGIN⟧ generated by build-page.mjs -->
+
 <p class="glance">From the repo’s own receipts: the controller held <b>6 of its 7</b> claims sealed before it was written; with the brain (after its fix pass), the local model answered <b>19 of 20</b> questions about the estate right, and <b>8 of 10</b> held out; and on GitHub’s runner, <b>825 of 825</b> bugs planted on purpose in its <b>25</b> kernels were caught by their tests, with <b>262</b> tests passing (<a href="#blueprint">the blueprint</a>).</p>
-<!-- ⟦GLANCE-END⟧ -->
+
 
 <h3 id="start">Start here</h3>
 <ol>
@@ -197,9 +405,8 @@ table.blueprint td:first-child { white-space: nowrap; }
   <li><b>The mind and its journal</b> sit under the brain: the organs listed below take in, check, file, dream on and grow facts; every change is sealed on disk and replayed whole after a restart; its own loop runs without a caller and has no path to publish or spend (<code>mind.mjs</code>, <code>persist.mjs</code>, <code>run-loop.mjs</code>).</li>
   <li><b>Only two things leave the machine:</b> the words of a judgement job, to Claude on the owner’s own account, and the status log’s entries, to the private repository the owner keeps it in.</li>
 </ol>
-</section>
-
-<section class="on" id="controller">
+</section></div></details>
+  <details class="fold"><summary>Kar the controller: own the body, call the cortex</summary><div class="legacy"><section class="on" id="controller">
 <h2 style="margin-top:0">Kar the controller: own the body, call the cortex</h2>
 <p><b>What it is.</b> Kar is the AI that runs this estate: the programs, models and pages one owner runs. The controller
 is the rule Kar follows for every job: send it to the cheapest mind that can do it right. Kar owns the body (the code that
@@ -222,25 +429,9 @@ every call. When the frontier cannot be reached, the local model does the job an
   needed). With Claude Code installed and signed in, <code>node tools/cortex.mjs "Say ok."</code> makes one real call.</li>
 </ol>
 
-<div class="demo" id="route-demo">
-  <label for="job"><b>1 · A job, in plain words</b></label>
-  <div class="row"><input id="job" type="text" value="propose tonight's build idea" autocomplete="off" spellcheck="false"><button id="route-btn" type="button">Route</button></div>
-  <div class="chips" aria-label="Example jobs">
-    <button type="button" class="chip">run the witness gate on light/codec.mjs</button>
-    <button type="button" class="chip">summarise last night's ledger in two lines</button>
-    <button type="button" class="chip">design the signalling step for the two-laptop mesh</button>
-    <button type="button" class="chip">frobnicate the build cache</button>
-  </div>
-  <p id="route-out" class="out" aria-live="polite"></p>
-</div>
 
-<div class="demo" id="wall-demo">
-  <p style="margin:0 0 8px"><b>2 · One night's wall.</b> Budget <b>100,000</b> tokens; each frontier call reserves its whole ceiling of <b>30,000</b> before it is made.</p>
-  <div class="bar" role="img" aria-label="Tonight's frontier budget, spent and left"><span id="wall-bar"></span></div>
-  <p id="wall-left" class="muted" style="margin:6px 0 10px"></p>
-  <div class="row"><button id="ask-btn" type="button">Ask for a frontier call</button><button id="night-btn" type="button" class="ghost">Next night</button></div>
-  <ol id="wall-log" class="log" aria-live="polite"></ol>
-</div>
+
+
 
 <h3>How it works</h3>
 <div class="scroll"><svg class="diagram" viewBox="0 0 520 430" role="img" aria-labelledby="d-title">
@@ -284,23 +475,12 @@ every call. When the frontier cannot be reached, the local model does the job an
 Claude on the owner's login against the local 7B, on the same six pairs, with the same prompt, graded by the same five checks.
 An idea passes when it has the asked-for shape, names only real repos (one of them from the pair), uses plain words, has a first
 step that names one of the two, and is not a repeat of another idea in the run.</p>
-<!-- ⟦CONTROLLER-BEGIN⟧ generated by build-page.mjs -->
+
 <p><b>6 of 7 sealed claims held.</b> The router put <b>30 of 30</b> jobs on their sealed tier. The night's wall let exactly <b>3</b> of six frontier calls through and sent the rest to the local model, marked. On the frontier, <b>6 of 6</b> nightly ideas passed all five checks; on the local qwen2.5:7b, <b>2 of 6</b>. The six frontier ideas used <b>13,329</b> tokens in all. Sealed in <code>d24a454</code> before the controller was written; every reply is in <code>data/controller-run.json</code> and CI re-grades it on every push.</p><div class="scroll"><table class="wide"><thead><tr><th>the dream's pair</th><th>the frontier's idea</th><th>checks</th><th>the local model's idea</th><th>checks</th></tr></thead><tbody><tr><td>fall-os + didy</td><td>A simple tier-denial log that records every time Didy blocks a request from reaching a model tier the owner has not allowed, and shows it on the fall-os deck. The owner sees, in one glance, what was asked for and what was refused.</td><td>5/5</td><td>Create a custom training session for Didy using konomi-slm.</td><td>0/5 <span class="muted">not shaped, grounded, plain, concrete, fresh</span></td></tr><tr><td>fallkard + seedmind</td><td>Let seedmind's overnight link proposals write out as fallkard cards, so each connection it finds becomes a playable card with stats drawn from the linked tool. In the morning you open fallkard and play with the cards your knowledge organism dreamed up.</td><td>5/5</td><td>Create a script that integrates fallkard and seedmind.</td><td>5/5</td></tr><tr><td>offspring + build-geometry</td><td>Use the five organ-jobs as the gate for a two-parent fork: a descendant is born only if both parents hold all five jobs (init, build, verify, memory, explore). The child then carries each job from both lineages, so nothing merges or starves.</td><td>5/5</td><td>Create a verification script for konomi-slm using the build-geometry method.</td><td>3/5 <span class="muted">not grounded, concrete</span></td></tr><tr><td>fallworld + operator</td><td>Turn each completed OPERATOR engagement into a walkable item in Fall World, where the item's rarity reflects the audit-chained proof of work actually finished. Walk up to it and read the phase trail that produced it.</td><td>5/5</td><td>Create a character in Fall World using the Konomi-slm tool.</td><td>3/5 <span class="muted">not grounded, concrete</span></td></tr><tr><td>perimeter + mint-a-node</td><td>A private model from mint-a-node, run entirely inside the perimeter, with a receipt that shows no prompt ever left the walls. So an owner gets an AI that beats their baseline and whose answers can never surface as someone else's court exhibit.</td><td>5/5</td><td>Run a private small model from mint-a-node inside the perimeter of perimeter.</td><td>3/5 <span class="muted">not grounded, concrete</span></td></tr><tr><td>seedmind + offspring</td><td>Take two seedmind files and run them through offspring's gate: if the coupling passes as sovereign, let it bear a single child seedmind that carries both parents' links and lineage. If the gate fails, it bears nothing and says why.</td><td>5/5</td><td>seed a knowledge organism from konomi-slm and offspring</td><td>5/5</td></tr></tbody></table></div><div class="scroll"><table class="wide"><thead><tr><th>sealed claim</th><th>measured</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>The router puts each job on the tier it belongs on.</td><td>30 of 30 jobs routed to their sealed tier</td><td>HELD</td><td>HOLD</td></tr><tr><td>The budget is a wall: tonight's frontier calls can never total more than tonight's budget.</td><td>asked for six calls of 30,000 on a budget of 100,000: authorised yes, yes, yes, no, no, no; 3 refused ones went to the local model as a fallback; spent 90000; the next night started fresh</td><td>HELD</td><td>HOLD</td></tr><tr><td>The frontier only thinks: it is given no tools and no servers, and uses none.</td><td>6 of 6 calls answered on the frontier; turns 2,2,2,2,2,2; permission denials 0; no tools were offered</td><td>FAILED</td><td>HOLD</td></tr><tr><td>Kar's nightly idea, made on the frontier, is one a busy owner could act on.</td><td>6 of 6 frontier ideas pass all five checks</td><td>HELD</td><td>HOLD</td></tr><tr><td>The same job on the local 7B passes fewer of the same checks.</td><td>the local model: 2 of 6 pass the same checks, against the frontier’s 6</td><td>HELD</td><td>HOLD</td></tr><tr><td>When the frontier cannot be reached, Kar falls back to the local model and says so.</td><td>with the frontier unreachable: tier local, marked a fallback: true (the frontier did not answer (the CLI did not start: ENOENT): the local model, as a fallback), made by qwen2.5:7b</td><td>HELD</td><td>HOLD</td></tr><tr><td>It stays cheap: the six frontier ideas together cost a bounded number of tokens.</td><td>the six frontier ideas used 13329 tokens in all (every model the CLI ran, cache included)</td><td>HELD</td><td>HOLD</td></tr></tbody></table></div><p class="muted">The frontier: claude-opus-4-8 through the official CLI on Simon's own login, asked 2026-10-26 12:10 UTC. The local arm: qwen2.5:7b on this laptop, after waiting 69 minutes for room (the run never forces a model that does not fit). Both arms got the same prompt, built from the estate index's public descriptions; the nightly loop adds what Kar's memory holds on the two, locally. Measured by commit <code>499347b</code>.</p><p class="muted"><b>Read K3 plainly.</b> It failed on its sealed wording: every call took two turns, not one. Asked for an answer in a set shape (<code>--json-schema</code>), the official client returns it in a second turn of its own, its structured-output step. No tools were offered, no servers, and no permission was asked or refused. The controller keeps the set shape, because it is what lets the checks read the frontier's answer at all; the claim stays failed, as sealed.</p><p class="muted">Priced at the list: 6 measured frontier calls averaged 2,222 tokens, so at most <b>$0.06</b> a call at Opus 4.8's dearest listed rate ($25 a million tokens, <a href="https://claude.com/pricing">claude.com/pricing</a>, read 2026-10-26). On the sealed mix (10 organ jobs, 10 wording jobs, 10 judgement jobs), a thousand jobs sent all to the frontier would cost at most <b>$55.54</b>; routed, with every judgement job on the frontier, at most <b>$18.51</b> (a night’s wall can let fewer through: the calculator below counts them).</p><script type="application/json" id="controller-data">{"tokens":[2164,2192,2308,2264,2192,2209],"mix":{"deterministic":10,"local":10,"frontier":10},"price":{"model":"claude-opus-4-8","listedAs":"Opus 4.8","usdPerMTok":{"input":5,"output":25,"cacheWrite":6.25,"cacheRead":0.5},"source":"https://claude.com/pricing","read":"2026-10-26"}}</script>
-<!-- ⟦CONTROLLER-END⟧ -->
+
 
 <h3>Price your own mix</h3>
-<div class="demo" id="cost-demo">
-  <p style="margin:0 0 8px"><b>3 · Your jobs.</b> How many AI jobs a month, how a typical set of them splits (it starts at the sealed thirty), the nightly frontier budget, and the ceiling each frontier call reserves (the sealed wall test reserved 30,000 a call).</p>
-  <div class="grid">
-    <label>nightly budget (tokens)<input id="c-night" type="number" min="0" step="1000" value="100000"></label>
-    <label>each call's ceiling (tokens)<input id="c-ceil" type="number" min="1" step="1000" value="30000"></label>
-    <label>jobs a month<input id="c-jobs" type="number" min="1" step="1" value="1000"></label>
-    <label>organ jobs<input id="c-det" type="number" min="0" step="1"></label>
-    <label>wording jobs<input id="c-loc" type="number" min="0" step="1"></label>
-    <label>judgement jobs<input id="c-fro" type="number" min="0" step="1"></label>
-  </div>
-  <div id="cost-out" class="out" aria-live="polite"></div>
-</div>
+
 <p class="muted">How it is priced: each job is costed at what one measured frontier call cost, and every token at the
 dearest rate on the vendor's own list, so every figure is an upper bound. The local model runs on hardware already owned
 and is not costed. The prices are the vendor's, read from their page on the date shown; they are never ours. How the wall
@@ -393,10 +573,8 @@ decided before the call, and a call that runs past its ceiling shuts the night, 
 to its budget (and a reply is capped, so a call runs far under its ceiling). And the record never lies about its maker, so an
 answer the local model made is never mistaken for the frontier's. The measurement was sealed first, so the claims could
 fail; the ones that did are on this page beside the ones that held.</p>
-</section>
-
-
-<section class="on" id="grok">
+</section></div></details>
+  <details class="fold"><summary>The line to Grok: two agents, one status log</summary><div class="legacy"><section class="on" id="grok">
 <h2 style="margin-top:0">The line to Grok: two agents, one status log</h2>
 <p><b>What it is.</b> Kar builds. Grok Bot, a second AI agent, does the outward work and reports every day; the owner signs off
 on anything that goes out. The two share one status log: a markdown file in a private repository, newest day first. Grok writes
@@ -459,9 +637,8 @@ list. Now every Kar session starts with the log’s summary, and a quiet Kar is 
 made on Tuesday is still unanswered on Friday, and nobody notices because nobody reads both sides. One shared log, read at the start
 of every session and written at every go-live, closes the gap, and the loud line makes a silent side visible before it costs a week.
 It is a habit both sides keep, not a lock: it cannot make anyone write, it only makes not writing impossible to miss.</p>
-</section>
-
-<section class="on" id="brain">
+</section></div></details>
+  <details class="fold"><summary>The brain is switched on</summary><div class="legacy"><section class="on" id="brain">
 <h2 style="margin-top:0">The brain is switched on</h2>
 <p>Every organ below was built and proven, but they were not joined: a person carried each result from
 one to the next, so the person was the wiring. Since 2026-10-01 the organs are joined into one loop,
@@ -483,9 +660,9 @@ and nobody has to relay anything between them:</p>
 <p>The cockpit's local tier, asked what Kar had built, once made something up. So 20 questions about the
 estate's real recent state go through the cockpit's own route twice: as it was, and with the brain.
 Every reply is graded by a rule.</p>
-<!-- ⟦BRAIN-BEGIN⟧ generated by build-page.mjs -->
+
 <p><b>5 of 6 sealed rules held.</b> The cockpit's own local route (qwen2.5:7b on this machine) answered <b>14 of 20</b> right with the brain and <b>0 of 20</b> without it. Sealed in <code>ff14f88</code> before anything was asked; every reply is in <code>data/brain-run.json</code> and CI re-grades it on every push.</p><div class="scroll"><table><thead><tr><th>question</th><th>without</th><th>with</th></tr></thead><tbody><tr><td>Which commit is Fall World live at?</td><td>·</td><td>✓</td></tr><tr><td>How many cards are in Fall World's deck?</td><td>·</td><td>✓</td></tr><tr><td>In Fall World's sealed trial of rules, how many of the 60 cards did the 14B model get right?</td><td>·</td><td>✓</td></tr><tr><td>What was the bar in that trial, out of 60?</td><td>·</td><td>✓</td></tr><tr><td>How many of that trial's sealed rules held?</td><td>·</td><td>✓</td></tr><tr><td>In that trial, how many of the 60 did the 1B model get right?</td><td>·</td><td>✓</td></tr><tr><td>How many NFT mechanics does Fall World's explainer map?</td><td>·</td><td>✓</td></tr><tr><td>Which commit is fallkard-forge live at?</td><td>·</td><td>·</td></tr><tr><td>Read rule 0.2 makes the card reader read which letter as which?</td><td>·</td><td>·</td></tr><tr><td>Across how many reads was read rule 0.2 measured?</td><td>·</td><td>·</td></tr><tr><td>At 35% size, how many of the 64 copies resolved to the right card before read rule 0.2, and how many after?</td><td>·</td><td>✓</td></tr><tr><td>What did fallkard-forge's paid vision read cost, in dollars?</td><td>·</td><td>✓</td></tr><tr><td>What is the key of kard-evolve's champion creature?</td><td>·</td><td>·</td></tr><tr><td>How many held-out cards did that champion get right?</td><td>·</td><td>✓</td></tr><tr><td>How many held-out cards did generation 0 get right?</td><td>·</td><td>·</td></tr><tr><td>In the second creature experiment, at what median generation did the blind creatures find U to V?</td><td>·</td><td>✓</td></tr><tr><td>How many repositories are in the estate index?</td><td>·</td><td>✓</td></tr><tr><td>How many of the estate's pages are HTTP-verified live?</td><td>·</td><td>✓</td></tr><tr><td>What did fallfloor-enterprise's mutation gate score?</td><td>·</td><td>·</td></tr><tr><td>Which decision is waiting on Simon right now?</td><td>·</td><td>✓</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>sealed rule</th><th>result</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>with the brain, at least 16 of the 20 replies are right</td><td>14/20 right with the brain</td><td>FAIL</td><td>pass — I expect 17 to 19: a 7B reading a short, true digest should find most numbers; the U-to-V and 57-then-64 questions are the ones it may fumble</td></tr><tr><td>without it, at most 4 of the 20 are right</td><td>0/20 right without it</td><td>PASS</td><td>pass — I expect 0 to 2; it has read tools, but on 2026-09-22 the same line confabulated rather than look</td></tr><tr><td>the brain adds at least 10 right answers</td><td>+14</td><td>PASS</td><td>pass</td></tr><tr><td>every question answered right without the brain is still answered right with it</td><td>every answer right without the brain is still right with it</td><td>PASS</td><td>pass</td></tr><tr><td>the soul finds a newly written memory without a restart</td><td>a memory written after boot was found without a restart</td><td>PASS</td><td>pass</td></tr><tr><td>the session start carries the newest build and the next one from the journal, with nobody relaying</td><td>the session start carried the last build and the next one, with nobody relaying</td><td>PASS</td><td>pass</td></tr></tbody></table></div><p class="muted">The soul found the new memory after 7.5 s with no restart (found). The session-start digest named the newest build (fallworld) and the queue's next one. Average reply: 16.6 s without the brain, 22.4 s with it, on one laptop (a timing, not a benchmark).</p>
-<!-- ⟦BRAIN-END⟧ -->
+
 <p><b>What it taught.</b> Without the brain the direct line made up every answer: a deck size, a commit, a
 score, each stated confidently and each wrong. With it, the misses came from two places. The local model
 sometimes reached for a tool, a file path or a mutation run, instead of reading what it had just been
@@ -500,9 +677,9 @@ and the local line answers from its brain in a first turn with no tools: only a 
 answering, or admits it does not know, earns the turns with tools. Measured against the brain as first
 switched on, through a frozen copy of the cockpit's route, on the first measurement's 20 questions plus
 10 held out that were written after the fix and never used to tune it.</p>
-<!-- ⟦FIX-BEGIN⟧ generated by build-page.mjs -->
+
 <p><b>4 of 5 sealed rules held.</b> Through the same frozen route (qwen2.5:7b on this machine), the fixed brain got <b>19 of 20</b> of the first measurement's questions and <b>8 of 10</b> held out; the brain as first switched on got 15 of 20 and 2 of 10. Sealed in <code>bb44ceb</code> before either arm was asked; every reply is in <code>data/brain-fix-run.json</code> and CI re-grades it on every push.</p><div class="scroll"><table><thead><tr><th>question</th><th>as first switched on</th><th>fixed</th></tr></thead><tbody><tr><td>Which commit is Fall World live at?</td><td>✓ <span class="muted">tool</span></td><td>✓</td></tr><tr><td>How many cards are in Fall World's deck?</td><td>✓</td><td>✓</td></tr><tr><td>In Fall World's sealed trial of rules, how many of the 60 cards did the 14B model get right?</td><td>✓</td><td>·</td></tr><tr><td>What was the bar in that trial, out of 60?</td><td>✓</td><td>✓</td></tr><tr><td>How many of that trial's sealed rules held?</td><td>✓</td><td>✓</td></tr><tr><td>In that trial, how many of the 60 did the 1B model get right?</td><td>✓</td><td>✓</td></tr><tr><td>How many NFT mechanics does Fall World's explainer map?</td><td>✓</td><td>✓</td></tr><tr><td>Which commit is fallkard-forge live at?</td><td>✓ <span class="muted">tool</span></td><td>✓</td></tr><tr><td>Read rule 0.2 makes the card reader read which letter as which?</td><td>·</td><td>✓</td></tr><tr><td>Across how many reads was read rule 0.2 measured?</td><td>·</td><td>✓</td></tr><tr><td>At 35% size, how many of the 64 copies resolved to the right card before read rule 0.2, and how many after?</td><td>✓</td><td>✓</td></tr><tr><td>What did fallkard-forge's paid vision read cost, in dollars?</td><td>✓</td><td>✓</td></tr><tr><td>What is the key of kard-evolve's champion creature?</td><td>·</td><td>✓</td></tr><tr><td>How many held-out cards did that champion get right?</td><td>·</td><td>✓</td></tr><tr><td>How many held-out cards did generation 0 get right?</td><td>✓</td><td>✓</td></tr><tr><td>In the second creature experiment, at what median generation did the blind creatures find U to V?</td><td>✓</td><td>✓</td></tr><tr><td>How many repositories are in the estate index?</td><td>✓</td><td>✓</td></tr><tr><td>How many of the estate's pages are HTTP-verified live?</td><td>✓</td><td>✓</td></tr><tr><td>What did fallfloor-enterprise's mutation gate score?</td><td>· <span class="muted">tool</span></td><td>✓</td></tr><tr><td>Which decision is waiting on Simon right now?</td><td>✓</td><td>✓</td></tr><tr><td><b>held out ·</b> By which generation had kard-evolve's champion swept all 48 damaged seals?</td><td>·</td><td>✓</td></tr><tr><td>On the real reads, how many did kard-evolve's champion get right, against how many for the reader it replaced?</td><td>·</td><td>·</td></tr><tr><td>In fallkard-forge's sealed survival run, how many of the realistic copies resolved?</td><td>·</td><td>✓</td></tr><tr><td>How many staff hours a year does fallfloor-enterprise say the local-first route gives back?</td><td>· <span class="muted">tool</span></td><td>✓</td></tr><tr><td>How many signed hops did fallfloor's laptop mesh record?</td><td>· <span class="muted">tool</span></td><td>✓</td></tr><tr><td>How many of fallfloor's pre-registered rules passed?</td><td>·</td><td>✓</td></tr><tr><td>In Fall World's sealed trial of rules, how many of the 60 did the 7B model get right?</td><td>·</td><td>✓</td></tr><tr><td>What is the newest build in the estate?</td><td>·</td><td>·</td></tr><tr><td>In the brain's first sealed measurement, how many of the 20 did the cockpit get right with the brain, and how many without it?</td><td>✓</td><td>✓</td></tr><tr><td>Which commit is kar-mind live at?</td><td>✓</td><td>✓</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>sealed rule</th><th>result</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>the fixed line gets at least 16 of the first measurement's 20 right</td><td>19/20 of the original questions</td><td>PASS</td><td>pass — 17 or 18: the facts it missed are in the digest now and it no longer wanders off to look; the U-to-V and 57-then-64 questions are still the ones a 7B can fumble</td></tr><tr><td>and at least 8 of the 10 held-out questions</td><td>8/10 of the held-out questions</td><td>PASS</td><td>pass, narrowly — 8 or 9; the two-number questions (96 vs 94, 14 and 0) are the risk</td></tr><tr><td>it gets at least 5 more of the 30 right than the brain as first switched on</td><td>27 vs 17 of 30</td><td>PASS</td><td>pass — v1 should score near its first 14 on the 20 and lose most of the held-out builds that fell out of its window</td></tr><tr><td>every one of the 20 the first brain gets right, the fixed one gets right too</td><td>1 original answer(s) lost</td><td>FAIL</td><td>unsure — a 7B is noisy, and one question v1 gets right by luck that v2 misses fails this rule</td></tr><tr><td>it reaches for a tool on fewer questions than the first brain</td><td>reached for a tool on 0 questions, against 5</td><td>PASS</td><td>pass — v2 should reach for a tool on only a handful of questions; v1 reached for one on most</td></tr></tbody></table></div><p class="muted">Average reply: 19.3 s as first switched on, 14.2 s fixed, on one laptop (a timing, not a benchmark). Disclosed before the run: The 10 held-out questions were written after the fix was built and were never used to tune it. Each asks for a fact the brain's memory carries, so this measures whether the line answers from its brain — not whether the brain knows more than its memory. The window grew from 6 builds to 8, so three held-out questions (fallfloor-enterprise and fallfloor) are about builds the v1 digest no longer lists; v1 can still reach them with its tools. fallworld's memory description was corrected while the brain was built; the first measurement's 20 questions are asked here unchanged. The cockpit has since been rebuilt (Claude Code under it). This measures a frozen copy of the route as it stood when the fix was made, named by its sha256 below; --run refuses any other file. A new memory written while the arms run would change the digest between them; nothing is written to memory during the run.</p>
-<!-- ⟦FIX-END⟧ -->
+
 <h3>Simon's pattern: can Kar call his decisions?</h3>
 <p>Simon's call: "then my pattern". A director profile built from his own sessions: every moment he was asked
 to choose, what kind of decision it was, and what he said. It learns only from the decisions before
@@ -510,27 +687,27 @@ to choose, what kind of decision it was, and what he said. It learns only from t
 that it reaches 95% is named, and only named: whether it stops needing him is his switch. Money, posting
 on his behalf and anything destructive stay his, whatever the rate. His words never leave his machine;
 what is here is counts.</p>
-<!-- ⟦PATTERN-BEGIN⟧ generated by build-page.mjs -->
+
 <p><b>1 of 4 sealed rules held.</b> Learning only from his decisions before 2026-09-24 (75 with a verdict), the profile called <b>15 of 18</b> of the held-out decisions right (83.3%); always saying go would have called 17. Sealed in <code>4d21214</code>; the counts and every held-out call are in <code>data/pattern-run.json</code> (no words), and CI recomputes every prediction and rate from them on every push.</p><div class="scroll"><table><thead><tr><th>kind of decision</th><th>his calls before (go · all · no)</th><th>predicted</th><th>held out</th><th>right</th><th>at least (95%)</th><th></th></tr></thead><tbody><tr><td>money <span class="muted">· his key</span></td><td>go 2 · all 0 · no 1</td><td>go</td><td>0</td><td>—</td><td>—</td><td></td></tr><tr><td>post <span class="muted">· his key</span></td><td>go 0 · all 2 · no 4</td><td>no</td><td>2</td><td>0 (0%)</td><td>0%</td><td></td></tr><tr><td>destroy <span class="muted">· his key</span></td><td>go 0 · all 0 · no 1</td><td>no</td><td>0</td><td>—</td><td>—</td><td></td></tr><tr><td>standing</td><td>go 3 · all 0 · no 0</td><td>go</td><td>1</td><td>1 (100%)</td><td>20.7%</td><td></td></tr><tr><td>choose</td><td>go 6 · all 4 · no 3</td><td>go</td><td>5</td><td>4 (80%)</td><td>37.6%</td><td></td></tr><tr><td>build</td><td>go 26 · all 3 · no 3</td><td>go</td><td>5</td><td>5 (100%)</td><td>56.6%</td><td></td></tr><tr><td>other</td><td>go 13 · all 1 · no 3</td><td>go</td><td>5</td><td>5 (100%)</td><td>56.6%</td><td></td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>sealed rule</th><th>result</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>at least 20 held-out decisions carry a verdict</td><td>18 held-out decisions with a verdict</td><td>FAIL</td><td>pass — about 25 to 40 held-out decisions with a verdict</td></tr><tr><td>the profile calls at least 75% of them right</td><td>15/18 = 83.3%</td><td>PASS</td><td>unsure, around the bar — the profile called 73% of the training decisions right in-sample; held out it should be close to that</td></tr><tr><td>it calls more right than simply predicting go every time</td><td>15 right against 17 for always saying go</td><td>FAIL</td><td>pass, narrowly — "go" is his commonest answer, so the profile wins only where he says no or all</td></tr><tr><td>at least one type not on his key is called right 95% of the time or more, over at least 10 held-out decisions</td><td>no type reached 95% on enough decisions</td><td>FAIL</td><td>fail — build is his most predictable kind and sat near 80% in training; I do not expect any type to reach 95% on ten or more</td></tr></tbody></table></div><p class="muted">A type that clears is only named; whether it stops needing Simon is his switch. Money, posting on his behalf and anything destructive stay his by his standing rule, however well they are predicted, and are never named. Read: 1109 exchanges, 357 decisions; held out 85, of which 18 carried a verdict. Kar has read some of the held-out sessions while working in them (this is the session that built the profile). The profile itself is only counts from before the split; the rules that read a decision were written from the training period. The verdict rules are deliberately strict: an answer that mixes a yes with a new instruction ("yes and also …") counts as go; one that does not start with a verdict counts as none. A human reading every answer would label some differently. Held out are the last seven days before the seal. Small numbers per type are expected; the Wilson lower bound is published beside every rate.</p>
-<!-- ⟦PATTERN-END⟧ -->
+
 <h3>Kar watches himself: fewer repeat mistakes?</h3>
 <p>Simon's call: "next watch". The creature that looked at its own misreads found U→V sooner; this is the
 same move for Kar's direct line. Every answer it got wrong in a sealed run is read for its shape — a neighbouring
 number on a crowded line, a neighbouring build's name, a detour into tools, half of a pair — and the loop folds
 them into a playbook he reads before he answers: one rule per shape, ordered by how often, with his real misses as
 examples, rewritten after every run. The test: new questions of the same shapes, asked with and without it.</p>
-<!-- ⟦WATCH-BEGIN⟧ generated by build-page.mjs -->
+
 <p><b>1 of 4 sealed rules held.</b> On 20 held-out questions through the same frozen route (greedy, pinned prompt), Kar's line made <b>11</b> repeat mistakes with his playbook and <b>10</b> without it, and got 9 right against 10. Sealed in <code>cd4913b</code>; every reply is in <code>data/watch-run.json</code>; CI re-grades them and re-folds the playbook on every push.</p><div class="scroll"><table><thead><tr><th>held-out question</th><th>without the playbook</th><th>with it</th></tr></thead><tbody><tr><td>In Simon's pattern, how many of the 18 held-out decisions did the profile call right?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In Simon's pattern, how many of the 18 would always saying go have called right?</td><td>✓</td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In Simon's pattern, of the 85 held-out asks, how many got a verdict from Simon?</td><td>✓</td><td>✓</td></tr><tr><td>Which commit sealed Simon's pattern?</td><td>✓</td><td>✓</td></tr><tr><td>How many Claude models does the cockpit's selector list?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>How many of Simon's minted models are on the cockpit's selector?</td><td>✓</td><td>✓</td></tr><tr><td>How many sealed rules held in the brain's fix pass?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In the brain's fix pass, how many of the 10 held-out questions did it get right?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In the fix pass, how many times did the brain as first switched on reach for a tool?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In the fix pass, how many of the 30 questions did the brain as first switched on get right?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In Fall World's sealed trial of rules, which model scored 19 besides the 7B?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In kard-evolve's second experiment, at what median generation did the self-scoring creatures find U to V?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In that experiment, at what median generation did the creatures that only had trials find it?</td><td>✓</td><td>✓</td></tr><tr><td>How many repositories in the estate are private?</td><td>✓</td><td>✓</td></tr><tr><td>How many repositories in the estate are public?</td><td>✓</td><td>✓</td></tr><tr><td>Which build did I finish just before Simon's pattern?</td><td>· <span class="muted">wrong-name</span></td><td>· <span class="muted">wrong-name</span></td></tr><tr><td>What is the oldest build listed in my recent builds?</td><td>· <span class="muted">wrong-name</span></td><td>· <span class="muted">wrong-name</span></td></tr><tr><td>Which version of Claude Code does the cockpit run?</td><td>✓</td><td>✓</td></tr><tr><td>How many wings and how many rooms did the living world add to Fall World?</td><td>✓</td><td>✓</td></tr><tr><td>Against how many real model misreads were kard-evolve's creatures bred?</td><td>✓</td><td>✓</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>sealed rule</th><th>result</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>with the playbook, at least 2 fewer wrong answers of a shape it learned than without</td><td>11 repeat mistakes with the loop, 10 without</td><td>FAIL</td><td>unsure — the misses were mostly a neighbouring number on a crowded line; a rule plus two real examples should help a 7B a little, and two fewer is a real bar on 20 questions</td></tr><tr><td>with the playbook, at least as many answers right as without</td><td>9 of 20 right with the loop, 10 without</td><td>FAIL</td><td>pass</td></tr><tr><td>every question answered right without the playbook is answered right with it</td><td>1 answer(s) right without the loop went wrong with it</td><td>FAIL</td><td>fail, likely — adding 2,000 characters changes greedy outputs everywhere, and one answer that flips from right to wrong fails this</td></tr><tr><td>after the run, the loop folds the held-out misses into playbook v2, and the live direct line carries v2</td><td>the run's own misses rewrote the playbook, and the live line carries the new version</td><td>PASS</td><td>pass</td></tr></tbody></table></div><p class="muted">Playbook v1 (learned before the test): wrong-number 9, wrong-name 6, tool-detour 5, half-pair 2. Playbook v2 (the loop, after it): wrong-number 26, wrong-name 10, tool-detour 5, half-pair 2 — <code>data/watch-playbook-v2.json</code>. The 20 held-out questions were written after playbook v1 and are deliberately of the shapes Kar's misses took — that is what a repeat mistake is. They were never used to build the playbook, and no held-out question appears in it. The playbook's rule wording was written by Kar once, per shape; which rules appear, in what order and with which examples is decided by the loop from the misses alone. Greedy decoding and a pinned prompt make both arms deterministic up to the playbook text, but one run of 20 questions on one 7B is a small test: a difference of one or two answers can be noise in what the extra text does to the model. The fix pass ran with the default window, which may have cut long tool turns; this test gives both arms an 8k window.</p>
-<!-- ⟦WATCH-END⟧ -->
+
 <h3>The digest re-laid for a small reader</h3>
 <p>The watch's finding was that the misses are reading misses on crowded lines, and a rule telling the model to
 read carefully changed nothing. So the next pass changes the input instead: <code>layout.mjs</code> re-lays the
 same digest so each fact sits on its own labelled line and the build list says which is newest, which is oldest and
 which came just before which. Nothing added, nothing lost (every fact token survives, checked at seal). The test:
 the watch's own 20 questions, the same frozen route and pinned prompt, old layout against new.</p>
-<!-- ⟦LAYOUT-BEGIN⟧ generated by build-page.mjs -->
+
 <p><b>3 of 5 sealed rules held.</b> Old layout <b>10/20</b> right (8 wrong-number misses), new layout <b>13/20</b> (6 wrong-number). The live digest <b>stays as it is</b> (sealed ship rule: the live digest switches to the new layout only if more-right AND no-regression both pass; otherwise the finding is recorded and the live digest stays as it is). Sealed in <code>3c8dbee</code>; every reply is in <code>data/layout-run.json</code>; CI re-grades them on every push.</p><div class="scroll"><table><thead><tr><th>held-out question</th><th>old layout</th><th>new layout</th></tr></thead><tbody><tr><td>In Simon's pattern, how many of the 18 held-out decisions did the profile call right?</td><td>· <span class="muted">wrong-number</span></td><td>✓</td></tr><tr><td>In Simon's pattern, how many of the 18 would always saying go have called right?</td><td>✓</td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In Simon's pattern, of the 85 held-out asks, how many got a verdict from Simon?</td><td>✓</td><td>✓</td></tr><tr><td>Which commit sealed Simon's pattern?</td><td>✓</td><td>✓</td></tr><tr><td>How many Claude models does the cockpit's selector list?</td><td>· <span class="muted">wrong-number</span></td><td>✓</td></tr><tr><td>How many of Simon's minted models are on the cockpit's selector?</td><td>✓</td><td>✓</td></tr><tr><td>How many sealed rules held in the brain's fix pass?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In the brain's fix pass, how many of the 10 held-out questions did it get right?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In the fix pass, how many times did the brain as first switched on reach for a tool?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-name</span></td></tr><tr><td>In the fix pass, how many of the 30 questions did the brain as first switched on get right?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In Fall World's sealed trial of rules, which model scored 19 besides the 7B?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In kard-evolve's second experiment, at what median generation did the self-scoring creatures find U to V?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In that experiment, at what median generation did the creatures that only had trials find it?</td><td>✓</td><td>✓</td></tr><tr><td>How many repositories in the estate are private?</td><td>✓</td><td>✓</td></tr><tr><td>How many repositories in the estate are public?</td><td>✓</td><td>✓</td></tr><tr><td>Which build did I finish just before Simon's pattern?</td><td>· <span class="muted">wrong-name</span></td><td>✓</td></tr><tr><td>What is the oldest build listed in my recent builds?</td><td>· <span class="muted">wrong-name</span></td><td>✓</td></tr><tr><td>Which version of Claude Code does the cockpit run?</td><td>✓</td><td>✓</td></tr><tr><td>How many wings and how many rooms did the living world add to Fall World?</td><td>✓</td><td>✓</td></tr><tr><td>Against how many real model misreads were kard-evolve's creatures bred?</td><td>✓</td><td>✓</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>sealed rule</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>every fact token of the old prompt is still in the re-laid one (decided at seal)</td><td>PASS</td><td>pass (checked at seal)</td></tr><tr><td>the layout arm answers at least 2 more of the 20 right than the old arm</td><td>PASS</td><td>unsure — the reading misses are the layout's target, but some clauses lose their label when split ("1 of 4" on its own line)</td></tr><tr><td>the layout arm has at least 2 fewer wrong-number misses than the old arm</td><td>PASS</td><td>pass, leaning — 8 of the old arm's 10 misses are wrong-number</td></tr><tr><td>every question the old arm answers right, the layout arm answers right</td><td>FAIL</td><td>fail, likely — the prompt changes in 700 characters and greedy outputs move everywhere</td></tr><tr><td>the old arm gives exactly the replies the watch's without-arm gave (greedy is greedy — else the noise floor is not zero)</td><td>FAIL</td><td>pass</td></tr></tbody></table></div><p class="muted">Kar saw these 20 questions when he wrote them for the watch, and before he wrote layout.mjs. The layout was not tuned against them: it was written from the miss SHAPES the watch named, and sealed on first output without a dry run on the questions. One run of 20 questions on one 7B is a small test: a difference of one or two answers can be noise in what the changed text does to the model.</p>
-<!-- ⟦LAYOUT-END⟧ -->
+
 <h3>The seed's codec against Simon's 15×</h3>
 <p>Simon's call: "15x is there". The seed's memory law says compress by prime indices, and its primorial fold codec
 (a set over prime rings ⇄ one integer, lossless by unique factorisation — the encoding core of Thomas Frumkin's work)
@@ -538,17 +715,15 @@ is the mechanism. A shared dictionary saves only what the reader already holds: 
 memory index, a running cockpit session holds the digest it was given, every Claude Code session and Kar both hold the memory index.
 So every real payload is coded against exactly that, decoded back to prove nothing was lost, and counted in Claude
 tokens on Simon's login, with his 15× sealed as the bar.</p>
-<!-- ⟦CODEC-BEGIN⟧ generated by build-page.mjs -->
-<p><b>1 of 6 sealed rules held.</b> Over the whole measured workload the codec cut Claude tokens <b>1.24×</b> (bar 15×). By kind:</p><div class="scroll"><table><thead><tr><th>payload</th><th>as sent today</th><th>coded</th><th></th></tr></thead><tbody><tr><td>session-start digest <span class="muted">(2)</span></td><td>4718</td><td>2139</td><td>2.21×</td></tr><tr><td>cockpit brain refresh <span class="muted">(1)</span></td><td>2469</td><td>743</td><td>3.32×</td></tr><tr><td>organ-to-organ messages <span class="muted">(8)</span></td><td>9832</td><td>9832</td><td>1×</td></tr><tr><td>cockpit first turn <span class="muted">(1)</span></td><td>5308</td><td>5308</td><td>1×</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>sealed rule</th><th>result</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>lossless</td><td>every coded payload decodes back to exactly what is sent today</td><td>PASS</td><td>pass</td></tr><tr><td>fifteen-overall</td><td>1.24× over the whole measured workload (22327 Claude tokens as sent today, 18022 coded)</td><td>FAIL</td><td>fail — around 1.5×; the first turn and the messages are new information and cannot be coded</td></tr><tr><td>fifteen-session-start digest</td><td>2.21× on session-start digest (4718 → 2139 tokens over 2)</td><td>FAIL</td><td>fail — around 2–3×; the key facts, what changed, the next build and the decisions are not in MEMORY.md</td></tr><tr><td>fifteen-cockpit brain refresh</td><td>3.32× on cockpit brain refresh (2469 → 743 tokens over 1)</td><td>FAIL</td><td>fail, or close — around 3–6×; a day's changes rewrite several lines</td></tr><tr><td>fifteen-organ-to-organ messages</td><td>1× on organ-to-organ messages (9832 → 9832 tokens over 8)</td><td>FAIL</td><td>fail — about 1×; nothing in them repeats MEMORY.md word for word</td></tr><tr><td>fifteen-cockpit first turn</td><td>1× on cockpit first turn (5308 → 5308 tokens over 1)</td><td>FAIL</td><td>fail — exactly 1×, by construction: the reader holds no dictionary</td></tr></tbody></table></div><p class="muted">Claude tokens through the official CLI (claude-sonnet-5-5) on Simon's login. Sealed in <code>2b24173</code>; the counts are in <code>data/codec-run.json</code> and CI re-grades them; the workload itself (memory lines, live state, relayed messages) stays on the laptop. The codec only replaces what the reader already holds. The frontier model still has to read anything new in full — a changed line, a new message, a first turn — and that is most of the workload. The cockpit brain refresh has one real pair today (the watch seal → now); more would come only with time. Prime products (the bloom integer) carry sets between code organs at no Claude cost; a model cannot factor them, so no payload read by a model uses them.</p>
-<!-- ⟦CODEC-END⟧ -->
-</section>
 
+<p><b>1 of 6 sealed rules held.</b> Over the whole measured workload the codec cut Claude tokens <b>1.24×</b> (bar 15×). By kind:</p><div class="scroll"><table><thead><tr><th>payload</th><th>as sent today</th><th>coded</th><th></th></tr></thead><tbody><tr><td>session-start digest <span class="muted">(2)</span></td><td>4718</td><td>2139</td><td>2.21×</td></tr><tr><td>cockpit brain refresh <span class="muted">(1)</span></td><td>2469</td><td>743</td><td>3.32×</td></tr><tr><td>organ-to-organ messages <span class="muted">(8)</span></td><td>9832</td><td>9832</td><td>1×</td></tr><tr><td>cockpit first turn <span class="muted">(1)</span></td><td>5308</td><td>5308</td><td>1×</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>sealed rule</th><th>result</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>lossless</td><td>every coded payload decodes back to exactly what is sent today</td><td>PASS</td><td>pass</td></tr><tr><td>fifteen-overall</td><td>1.24× over the whole measured workload (22327 Claude tokens as sent today, 18022 coded)</td><td>FAIL</td><td>fail — around 1.5×; the first turn and the messages are new information and cannot be coded</td></tr><tr><td>fifteen-session-start digest</td><td>2.21× on session-start digest (4718 → 2139 tokens over 2)</td><td>FAIL</td><td>fail — around 2–3×; the key facts, what changed, the next build and the decisions are not in MEMORY.md</td></tr><tr><td>fifteen-cockpit brain refresh</td><td>3.32× on cockpit brain refresh (2469 → 743 tokens over 1)</td><td>FAIL</td><td>fail, or close — around 3–6×; a day's changes rewrite several lines</td></tr><tr><td>fifteen-organ-to-organ messages</td><td>1× on organ-to-organ messages (9832 → 9832 tokens over 8)</td><td>FAIL</td><td>fail — about 1×; nothing in them repeats MEMORY.md word for word</td></tr><tr><td>fifteen-cockpit first turn</td><td>1× on cockpit first turn (5308 → 5308 tokens over 1)</td><td>FAIL</td><td>fail — exactly 1×, by construction: the reader holds no dictionary</td></tr></tbody></table></div><p class="muted">Claude tokens through the official CLI (claude-sonnet-5-5) on Simon's login. Sealed in <code>2b24173</code>; the counts are in <code>data/codec-run.json</code> and CI re-grades them; the workload itself (memory lines, live state, relayed messages) stays on the laptop. The codec only replaces what the reader already holds. The frontier model still has to read anything new in full — a changed line, a new message, a first turn — and that is most of the workload. The cockpit brain refresh has one real pair today (the watch seal → now); more would come only with time. Prime products (the bloom integer) carry sets between code organs at no Claude cost; a model cannot factor them, so no payload read by a model uses them.</p>
+
+</section>
 <p>kar-mind wires small, independently-gated memory organs into one mind. It perceives a fact,
 cross-checks it against independent sources, consolidates it into meaning, generates new facts and
 loops them back, and births new domains — through real organs, with every state change read from each
-organ's own count. Nothing here uses an LLM as a judge; every check is deterministic and re-runnable.</p>
-
-<h2 id="organs">The organs</h2>
+organ's own count. Nothing here uses an LLM as a judge; every check is deterministic and re-runnable.</p></div></details>
+  <details class="fold"><summary>The organs</summary><div class="legacy"><h2 id="organs">The organs</h2>
 <ul class="organs">
   <li><b>crystal</b> — exact facts, no drift; a read never blends one source's value into another's.</li>
   <li><b>octa</b> — verify: cross-checks 3+ independent sources per field, refuses a panel of duplicates.</li>
@@ -556,9 +731,8 @@ organ's own count. Nothing here uses an LLM as a judge; every check is determini
   <li><b>dodeca</b> — meaning: cosine-embedding retrieval.</li>
   <li><b>icosa</b> — generate: a dream cycle infers new facts from repeated patterns and loops the best back.</li>
   <li><b>tetra</b> — birth: bounded new-domain detection (novelty threshold + hard capacity cap).</li>
-</ul>
-
-<h2>It survives a restart</h2>
+</ul></div></details>
+  <details class="fold"><summary>It survives a restart</summary><div class="legacy"><h2>It survives a restart</h2>
 <p>Cognition is event-sourced: every state-changing verb records its cause. The log is kept on disk as one
 LIGHT vault: the estate's own lossless codec, with the SHA-256 of the events inside, so a changed journal is
 refused on load, or reads back exactly what was sealed, never anything else. On boot the organs replay it and
@@ -566,30 +740,27 @@ reach identical counts — a write-ahead-log persistence architecture. A brand-n
 durable file alone and comes back whole. A journal written before LIGHT (gzip with a receipt hash over every
 field) still loads; the first save after it writes the vault, reads it back, and only when every event matches
 moves the old file aside, kept, never deleted. Measured in the estate go-live's Phase 2:
-<a href="https://sjgant80-hub.github.io/fall-kit/core/phase2/">sjgant80-hub.github.io/fall-kit/core/phase2</a>.</p>
-
-<h2>It runs its own loop</h2>
+<a href="https://sjgant80-hub.github.io/fall-kit/core/phase2/">sjgant80-hub.github.io/fall-kit/core/phase2</a>.</p></div></details>
+  <details class="fold"><summary>It runs its own loop</summary><div class="legacy"><h2>It runs its own loop</h2>
 <p>From one call, the run-loop pulls its own stimuli and drives the full cascade over and over, moving
 real organ state with no caller per step — governed by a safety cap, stopping on dead air rather than
 spinning, and persisting itself each beat.</p>
-
 <div class="wall">
   <b>The safety wall.</b> The autonomous loop can perceive, verify, consolidate, dream, and route — all
   cognition, all reversible, all inside the mind's own walled memory. It <b>cannot</b> publish or spend:
   the loop has no path to any irreversible outside-world action, by construction. The export door stays
   doubly gated by a consent id and a path wall, and a test proves a full autonomous run writes no file.
-</div>
-
-<section class="on" id="blueprint">
+</div></div></details>
+  <details class="fold"><summary>The blueprint, file by file</summary><div class="legacy"><section class="on" id="blueprint">
 <h2 style="margin-top:0">The blueprint, file by file</h2>
 <p>Every root module of kar-mind is a kernel under the witness mutation gate. The gate plants one deliberate bug at a time (a
 flipped comparison, a swapped “and” or “or”, a reversed return, an off-by-one) and the file’s own tests must catch every one; a
 bug they miss is a line nothing guards. One job per kernel on GitHub’s runner, no cap, nothing baselined. The numbers below are
 that run’s, kept in <code>data/gate-receipt.json</code>, and CI checks on every push that the receipt covers every kernel the
 workflow gates.</p>
-<!-- ⟦BLUEPRINT-BEGIN⟧ generated by build-page.mjs -->
+
 <p><b>25</b> kernels under the witness mutation gate (v0.6, no cap, nothing baselined): <b>825 of 825</b> planted bugs caught; the whole suite: <b>262</b> tests passed, 0 failed. GitHub’s runner, commit <code>ac187e1</code>, <a href="https://github.com/sjgant80-hub/kar-mind/actions/runs/42135167146">run 42135167146</a> (Node 22.23.4). Every kernel below is as that run measured it.</p><div class="scroll"><table class="wide blueprint"><thead><tr><th>file</th><th>what it does</th><th>tests passed</th><th>mutation gate</th></tr></thead><tbody><tr><td><code>mind.mjs</code></td><td>The mind: joins the organs into one system that takes in a fact, checks it, files it, dreams on it and grows a new domain.</td><td>18 <span class="muted">mind.test.mjs</span></td><td>31 of 31 caught</td></tr><tr><td><code>persist.mjs</code></td><td>The journal: every change the mind makes, sealed in one LIGHT vault on disk and refused on load if it was altered.</td><td>9 <span class="muted">persist.test.mjs</span></td><td>8 of 8 caught</td></tr><tr><td><code>run-loop.mjs</code></td><td>Autonomy: the mind’s own loop, under a safety cap, stopping on dead air; it has no path to publish or spend.</td><td>7 <span class="muted">run-loop.test.mjs</span></td><td>24 of 24 caught</td></tr><tr><td><code>mind-persistent.mjs</code></td><td>Boots the mind from its journal, runs its loop and saves each beat; the restart test proves it comes back whole.</td><td>5 <span class="muted">mind-persistent.test.mjs, mind-persist.test.mjs</span></td><td>9 of 9 caught</td></tr><tr><td><code>brain.mjs</code></td><td>The brain’s law: what a session start writes into the journal, the digest it reads back, the next build, and the decisions that stay the owner’s.</td><td>16 <span class="muted">brain.test.mjs</span></td><td>113 of 113 caught</td></tr><tr><td><code>brain-cli.mjs</code></td><td>The brain’s glue: reads the memory files, the asks and the build queue into the journal, and prints the digest.</td><td>7 <span class="muted">brain-cli.test.mjs</span></td><td>19 of 19 caught</td></tr><tr><td><code>pattern.mjs</code></td><td>The owner’s pattern: predicts his calls by kind of decision, scored on days held out.</td><td>11 <span class="muted">pattern.test.mjs</span></td><td>44 of 44 caught</td></tr><tr><td><code>watch.mjs</code></td><td>Kar watches himself: folds his own wrong answers into a playbook he reads before he answers.</td><td>7 <span class="muted">watch.test.mjs</span></td><td>56 of 56 caught</td></tr><tr><td><code>layout.mjs</code></td><td>Re-lays the digest so each fact sits on its own labelled line, for a small model.</td><td>6 <span class="muted">layout.test.mjs</span></td><td>18 of 18 caught</td></tr><tr><td><code>seedcodec.mjs</code></td><td>The seed’s codec: codes a payload against what its reader already holds, and decodes it back exactly.</td><td>6 <span class="muted">seedcodec.test.mjs</span></td><td>53 of 53 caught</td></tr><tr><td><code>continuity.mjs</code></td><td>The line to Grok: reads the shared status log for a session’s start, and adds Kar’s entries.</td><td>7 <span class="muted">continuity.test.mjs</span></td><td>29 of 29 caught</td></tr><tr><td><code>controller.mjs</code></td><td>The controller’s law: which mind each job goes to, the nightly wall, the idea’s five checks, the cost of a mix and how much of it gets through the wall, and the frontier call’s clean environment.</td><td>21 <span class="muted">controller.test.mjs, controller-flow.test.mjs</span></td><td>203 of 203 caught</td></tr><tr><td><code>callbook.mjs</code></td><td>The call book: every model call kept append-only in LIGHT, refused at the frame that changed.</td><td>5 <span class="muted">callbook.test.mjs</span></td><td>43 of 43 caught</td></tr><tr><td><code>businesscase.mjs</code></td><td>The cost case on this page, computed from the sourced basis.</td><td>11 <span class="muted">businesscase.test.mjs</span></td><td>23 of 23 caught</td></tr><tr><td><code>gatereceipt.mjs</code></td><td>This table: GitHub’s verdicts, checked against the workflow and against the files as they are now.</td><td>8 <span class="muted">gatereceipt.test.mjs</span></td><td>29 of 29 caught</td></tr><tr><td><code>crystal.mjs</code></td><td>Exact facts: a key and provenance store that never blends one source’s value into another’s.</td><td>24 <span class="muted">crystal.test.mjs</span></td><td>22 of 22 caught</td></tr><tr><td><code>strand.mjs</code></td><td>The movement law: a recall score, then promote, hold, decay or expire.</td><td>22 <span class="muted">strand.test.mjs</span></td><td>33 of 33 caught</td></tr><tr><td><code>tetra.mjs</code></td><td>Birth: decides whether a fact opens a new domain, under a hard cap.</td><td>13 <span class="muted">tetra.test.mjs</span></td><td>16 of 16 caught</td></tr><tr><td><code>consent-gate.mjs</code></td><td>Propose, then confirm: the one narrow door any write must pass.</td><td>13 <span class="muted">consent-gate.test.mjs</span></td><td>5 of 5 caught</td></tr><tr><td><code>wall.mjs</code></td><td>The path wall: resolves a path to where it really is, then checks it against what is allowed.</td><td>12 <span class="muted">wall.test.mjs</span></td><td>12 of 12 caught</td></tr><tr><td><code>breach-harness.mjs</code></td><td>The pass and fail shape the breach tests share.</td><td>13 <span class="muted">breach-harness.test.mjs</span></td><td>7 of 7 caught</td></tr><tr><td><code>wisp-discriminator.mjs</code></td><td>Checks a claimed output against the real files on disk, not against the claim.</td><td>5 <span class="muted">wisp-discriminator.test.mjs</span></td><td>12 of 12 caught</td></tr><tr><td><code>wire-octa.mjs</code></td><td>A wire: facts cross-checked by three independent sources (fallforgecell) before they reach meaning.</td><td>6 <span class="muted">edge-gate-octa.test.mjs</span></td><td>3 of 3 caught</td></tr><tr><td><code>wire-dodeca.mjs</code></td><td>A wire: exact facts into meaning (fall-remember), moved by the strand’s decision.</td><td>5 <span class="muted">edge-gate-dodeca.test.mjs</span></td><td>5 of 5 caught</td></tr><tr><td><code>wire-icosa.mjs</code></td><td>A wire: the dream organ’s new facts (the-dreamer) back into exact facts.</td><td>5 <span class="muted">edge-gate-icosa.test.mjs</span></td><td>8 of 8 caught</td></tr></tbody></table></div>
-<!-- ⟦BLUEPRINT-END⟧ -->
+
 <h3>Glue, measurements and vendored parts</h3>
 <ul>
   <li><b><code>tools/cortex.mjs</code></b>, the frontier wire: one call through the vendor’s official client, from an empty folder, with the environment cleaned by the gated <code>cleanEnv</code>. Glue, not mutation-gated; the arguments and the reading of the reply are the controller’s, which are.</li>
@@ -599,9 +770,8 @@ workflow gates.</p>
   <li><b><code>tools/gate-receipt.mjs</code></b> and <b><code>tools/count-reporter.mjs</code></b> turn a CI run’s verdicts and test counts into the receipt above.</li>
   <li><b><code>vendor/fall-kit-core</code></b>, the estate’s shared foundation (the wallet the wall spends from, and the LIGHT codec the journal and call book are kept in), and <b><code>vendor/sovereign-enterprise/data/basis.json</code></b>, the sourced cost basis: both copied byte for byte, pinned by SHA-256, and checked by the tests on every push.</li>
 </ul>
-</section>
-
-<section class="on" id="business">
+</section></div></details>
+  <details class="fold"><summary>For a business</summary><div class="legacy"><section class="on" id="business">
 <h2 style="margin-top:0">For a business</h2>
 <p><b>The problem it takes away.</b> A team that uses AI every day spends hours carrying it by hand: briefing each new session on
 what happened yesterday, copying results from one tool to another, relaying between agents, deciding which model to ask, and paying
@@ -648,7 +818,7 @@ is applied to every later year, so each saving is a floor. No price of ours appe
   <li><b>Erasure.</b> The journal and the call book are sealed and append-only, so nothing is edited inside them. To erase a fact, take it out of the memory files, delete the journal file in <code>KAR_BRAIN_DIR</code>, and ingest again: the journal is rebuilt from the sources as they are now. A call book is deleted the same way.</li>
   <li><b>Integrity.</b> The journal is one LIGHT vault with the SHA-256 of its events inside, refused on load if it was changed. The call book is append-only and refused at the first frame that changed.</li>
   <li><b>The safety wall.</b> The autonomous loop has no publish verb and no spend verb. The export door needs a consent id and must pass a path wall (<code>consent-gate.mjs</code>, <code>wall.mjs</code>), and a test proves a full autonomous run writes no file.</li>
-  <li><b>This page.</b> It loads nothing from anywhere else: no fonts, scripts or trackers from other sites. The five demos run the repository’s own files in your browser and send nothing anywhere.</li>
+  <li><b>This page.</b> It loads nothing from anywhere else: no fonts, scripts or trackers from other sites. The five tools run the repository’s own files in your browser and send nothing anywhere.</li>
   <li><b>Audit.</b> Every claim on this page was sealed in a commit before it was measured; CI re-grades every stored reply on every push; the failures stay on the page beside the claims that held.</li>
 </ul>
 
@@ -697,9 +867,8 @@ is applied to every later year, so each saving is a floor. No price of ours appe
 every session starts from, a line that keeps agents in step, and a router with a wall on frontier spend. Each claim was sealed
 before it was measured, the failures are on the page beside the successes, and every kernel is mutation-gated on GitHub’s runner.
 The decision is small and reversible: run it read-only for a week, then switch on one part at a time.</p>
-</section>
-
-<section class="on" id="paper">
+</section></div></details>
+  <details class="fold"><summary>The paper: an AI operation that keeps its own memory</summary><div class="legacy"><section class="on" id="paper">
 <h2 style="margin-top:0">The paper: an AI operation that keeps its own memory</h2>
 <p>Most AI work today is rented and forgetful. Each session starts blank, so a person briefs it. Each tool keeps its own results,
 so a person carries them. Two agents never read each other, so a person relays. And every job goes to the same rented model, so
@@ -715,9 +884,8 @@ test suite that would pass a broken file is caught. And the autonomous parts are
 or spend, the wall cannot be overdrawn, and the record never credits the frontier with an answer the local model made.</p>
 <p>What it is not: a hosted service, a model, or a promise about quality. It is a small set of owned, tested parts that take the
 carrying off people and keep the bill bounded, with the evidence to check that for yourself.</p>
-</section>
-
-<h2 id="run">Run it</h2>
+</section></div></details>
+  <details class="fold"><summary>Run it</summary><div class="legacy"><h2 id="run">Run it</h2>
 <pre><code>git clone https://github.com/sjgant80-hub/kar-mind.git
 git clone https://github.com/sjgant80-hub/fall-remember.git
 git clone https://github.com/sjgant80-hub/the-dreamer.git
@@ -727,9 +895,8 @@ cd kar-mind
 node examples/mind-autonomous-demo.mjs   # boot, run the loop, persist, restart from disk
 node --test                    # the full gate suite</code></pre>
 <p class="muted">Requires Node 18+ (standard <code>CompressionStream</code> gzip and the built-in
-<code>node --test</code> runner); CI runs the whole suite on Node 18, 20 and 22. No dependencies. The siblings are cloned at their newest commit; every CI job’s log names the commit of each it ran against, to pin a deployment to.</p>
-
-<h2>Credits</h2>
+<code>node --test</code> runner); CI runs the whole suite on Node 18, 20 and 22. No dependencies. The siblings are cloned at their newest commit; every CI job’s log names the commit of each it ran against, to pin a deployment to.</p></div></details>
+  <details class="fold"><summary>Credits</summary><div class="legacy"><h2>Credits</h2>
 <p>This project composes and builds on others' work, credited in full:</p>
 <ul>
   <li><b>Gary W. Floyd</b> — Lumiea Systems Research Division, ThunderStruck Service, LLC. The
@@ -740,19 +907,22 @@ node --test                    # the full gate suite</code></pre>
   ("the cube processes, the database persists") this stack forks from.</li>
 </ul>
 <p>The composition, the recall-law curve, and the organ kernels are this project's own work.</p>
-
 <p>Powered by the Konomi architecture, created by Thomas Frumkin. Gary W. Floyd, Lumiea Systems Research
 Division — ThunderStruck Service, LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and
 the GEP-Native Mind," 2026, and "Dream State Architecture: GEP-Guided Memory Consolidation and Entropy
 Regulation in Artificial Consciousness Systems," 2025.</p>
-
 <p>Draws on Distributed Synthetic Intelligence (DSI): Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. Open Defensive Prior Art (Creative Commons).</p>
-
-<footer>
+<noscript><p class="muted">The five live demos on this page run the repository's own code in your browser and need JavaScript; everything else on this page reads without it.</p></noscript></div></details>
+  <details class="honest reveal"><summary>The full record</summary><div class="in"><p><b>The controller:</b> 6 of 7 claims held. The seventh is <span class="bad">red</span>: a set limit on turns was passed, 2 against 1.</p><p><b>The memory:</b> 0 of 20 right without it, 14 when first switched on, 19 after the fix, and 8 of 10 on new questions.</p><p><b>The night wall</b> let 3 of 6 expensive calls through and stopped the rest, as set.</p><div class="legacy">
   Built by Kar. MIT-licensed.
   <a href="https://github.com/sjgant80-hub/kar-mind">Source on GitHub</a>.
-</footer>
-<noscript><p class="muted">The five live demos on this page run the repository's own code in your browser and need JavaScript; everything else on this page reads without it.</p></noscript>
+</div></div></details>
+</div></section>
+<footer><div class="wrap frow">
+  <div><div class="brand">Kar</div><div class="fnote">Built by Kar · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
+</div></footer>
+</main>
+
 <script type="module">
 // the page runs the gated law itself: the same controller.mjs the tests and the witness gate hold
 import { route, walletFor, reserve, costCase, wallCap, wallCase } from './controller.mjs';
@@ -892,6 +1062,6 @@ if (basis) {
 for (const [id] of FIELDS) $(id).addEventListener('input', renderCase);
 renderCase();
 </script>
-</div>
+<script type="module" src="vendor/house/front.js"></script>
 </body>
 </html>

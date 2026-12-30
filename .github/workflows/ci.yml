@@ -71,7 +71,7 @@ jobs:
           # every model call of the measured run, kept as a LIGHT call book (Phase 2, pass 3): read back and checked against the run
           node tools/callbook-build.mjs --verify
           node tools/build-page.mjs
-          git diff --exit-code -- index.html README.md || { echo "the page is stale: run node tools/build-page.mjs and commit"; exit 1; }
+          git diff --exit-code -- index.html page/legacy.html README.md || { echo "the page is stale: run node tools/build-page.mjs and commit"; exit 1; }
 
   compat:
     # The page and package.json say Node 18 or newer; the gate suite above runs on 22. This runs the same whole suite on

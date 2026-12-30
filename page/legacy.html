@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kar-mind</title>
+<meta name="description" content="A persistent, autonomous cognitive stack that composes verified memory organs into one runnable system — and structurally cannot publish or spend. No LLM judge; every check is deterministic.">
+<link rel="canonical" href="https://sjgant80-hub.github.io/kar-mind/">
+<link rel="icon" href="data:,">
+<meta property="og:title" content="kar-mind">
+<meta property="og:description" content="A persistent, autonomous cognitive stack that composes verified memory organs — and structurally cannot publish or spend.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sjgant80-hub.github.io/kar-mind/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "kar-mind",
+  "description": "A persistent, autonomous cognitive stack that composes verified memory organs into one runnable system — and structurally cannot publish or spend. Cognition is event-sourced and sealed to a durable receipt-checked disk journal; the mind runs its own loop and rebuilds whole after a restart. No LLM is used as a judge; every check is deterministic and re-runnable.",
+  "codeRepository": "https://github.com/sjgant80-hub/kar-mind",
+  "programmingLanguage": "JavaScript",
+  "runtimePlatform": "Node.js 18+",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Person", "name": "Kar" },
+  "keywords": "memory, cognitive architecture, event sourcing, durable persistence, autonomous agent, no LLM judge, deterministic",
+  "citation": [
+    { "@type": "CreativeWork", "name": "NEXUS", "author": { "@type": "Person", "name": "Gary W. Floyd" }, "publisher": { "@type": "Organization", "name": "Lumiea Systems Research Division, ThunderStruck Service, LLC" }, "datePublished": "2026" },
+    { "@type": "CreativeWork", "name": "Dream State Architecture", "author": { "@type": "Person", "name": "Gary W. Floyd" }, "datePublished": "2025" },
+    { "@type": "CreativeWork", "name": "Konomi / MianoCube", "author": { "@type": "Person", "name": "Thomas Frumkin" } }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is kar-mind?", "acceptedAnswer": { "@type": "Answer", "text": "A persistent, autonomous cognitive stack that wires small, independently-gated memory organs into one runnable system: it perceives a fact, cross-checks it against independent sources, consolidates it into meaning, generates new facts and loops them back, and births new domains — through real organs, with every state change read from each organ's own count." } },
+    { "@type": "Question", "name": "Does kar-mind use an LLM as a judge?", "acceptedAnswer": { "@type": "Answer", "text": "No. Every check is deterministic and re-runnable — cross-source verification, recall scoring, and the output verifier are all code, with no model-in-the-loop scoring." } },
+    { "@type": "Question", "name": "How does it survive a restart?", "acceptedAnswer": { "@type": "Answer", "text": "Cognition is event-sourced: every state-changing verb records its cause, and the log is kept on disk as one LIGHT vault (the estate's own lossless codec, with the SHA-256 of the events inside), refused on load if it was changed. A journal written before LIGHT, in gzip with a receipt hash, still loads and migrates without loss. On boot the organs replay the log and reach identical counts — a write-ahead-log persistence architecture." } },
+    { "@type": "Question", "name": "Can the autonomous loop publish or spend on its own?", "acceptedAnswer": { "@type": "Answer", "text": "No. The run-loop imports no path to any irreversible outside-world action — there is no publish verb and no spend verb reachable from it, by construction. The export door itself is doubly gated by a consent id and a path wall, and a test proves a full autonomous run stages no export and writes no file." } },
+    { "@type": "Question", "name": "What is Kar's controller?", "acceptedAnswer": { "@type": "Answer", "text": "One rule for every job an AI estate does: a job an organ already does runs as code with no model, a narrow wording job goes to a small local model, and judgement goes to Claude on the owner's own login, through the official client with no tools, no servers and nothing saved. It was measured against seven claims sealed before it was written." } },
+    { "@type": "Question", "name": "Can the controller's frontier bill run away?", "acceptedAnswer": { "@type": "Answer", "text": "No. A frontier call is made only if its whole token ceiling still fits in the night's budget, and the ceiling is counted as spent before the call goes out; a call that used more is charged the difference, and once the books are full nothing more is sent until the next night. When the frontier is refused or unreachable, the local model does the job and the record says so." } },
+    { "@type": "Question", "name": "What does switching the brain on mean?", "acceptedAnswer": { "@type": "Answer", "text": "The organs are joined into one loop: every session start writes what changed in the agent's memory, asks and build queue into the persistent journal and starts from the digest it reads back; the owner's direct line reads the same brain on every message; and the next build comes from the owner's approved queue, while money, publishing and standing switches stay the owner's decisions." } },
+    { "@type": "Question", "name": "How do I run it?", "acceptedAnswer": { "@type": "Answer", "text": "Clone the three public sibling organs (fall-remember, the-dreamer, fallforgecell) next to kar-mind, then run `node examples/mind-autonomous-demo.mjs`. Requires Node 18+ and has no dependencies." } }
+  ]
+}
+</script>
+<style>
+:root {
+  --bg: #fbfbfa; --fg: #1a1a19; --muted: #605d57; --line: #e4e2dc;
+  --card: #ffffff; --accent: #3d5a45; --code-bg: #f2f1ec;
+}
+:root:not([data-theme="light"]) { }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16171a; --fg: #e8e7e3; --muted: #a2a09a; --line: #2c2e33;
+    --card: #1d1f23; --accent: #8fb89a; --code-bg: #22242a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16171a; --fg: #e8e7e3; --muted: #a2a09a; --line: #2c2e33;
+  --card: #1d1f23; --accent: #8fb89a; --code-bg: #22242a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 48px 16px 80px; }
+header { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 32px; }
+h1 { font-size: 2rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+.tagline { font-size: 1.15rem; color: var(--muted); margin: 0; }
+h2 { font-size: 1.2rem; margin: 36px 0 12px; letter-spacing: -0.01em; }
+p { margin: 0 0 14px; }
+a { color: var(--accent); }
+ul { padding-left: 20px; }
+li { margin: 4px 0; }
+code { background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+pre { background: var(--code-bg); padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+.wall { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--card); border-radius: 8px; padding: 16px 18px; margin: 20px 0; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+.organs li b { color: var(--fg); }
+.on { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--card); border-radius: 8px; padding: 18px 18px 6px; margin: 0 0 28px; }
+.on ol { padding-left: 20px; }
+h3 { font-size: 1rem; margin: 22px 0 8px; }
+.scroll { overflow-x: auto; margin: 10px 0 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: .04em; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); }
+td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
+table.wide td { white-space: normal; }
+.start { font-size: .9rem; color: var(--muted); margin: -16px 0 24px; }
+.demo { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 14px; margin: 12px 0 18px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.row input { flex: 1 1 220px; min-width: 0; }
+input { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+button { font: inherit; cursor: pointer; border-radius: 6px; padding: 8px 14px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); }
+button.ghost { background: transparent; color: var(--accent); }
+.chip { font-size: .82rem; padding: 4px 10px; border-radius: 999px; margin: 6px 6px 0 0; border: 1px solid var(--line); background: transparent; color: var(--fg); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.out { margin: 10px 0 0; min-height: 1.6em; }
+.out p { margin: 0 0 6px; }
+.tier { display: inline-block; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--accent); color: var(--accent); margin-right: 8px; }
+.bar { height: 10px; border-radius: 5px; background: var(--code-bg); overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.log { margin: 8px 0 0; font-size: .9rem; }
+.log .refused { color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.grid label { display: flex; flex-direction: column; font-size: .82rem; color: var(--muted); gap: 4px; }
+.diagram { width: 100%; min-width: 460px; height: auto; margin: 8px 0 12px; display: block; }
+.d-box { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.d-acc { stroke: var(--accent); }
+.d-line { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.d-dash { stroke-dasharray: 5 4; }
+.d-head { fill: var(--muted); }
+.d-t { fill: var(--fg); font-size: 15px; text-anchor: middle; }
+.d-b { font-weight: 600; }
+.d-s { fill: var(--muted); font-size: 12.5px; text-anchor: middle; }
+.lede { font-size: 1.05rem; }
+.glance { font-size: .95rem; color: var(--muted); border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; margin: 14px 0 6px; }
+.glance b { color: var(--fg); }
+textarea { font: .82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100%; resize: vertical; margin: 6px 0 4px; }
+textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+pre.out { white-space: pre-wrap; word-break: break-word; margin: 10px 0; }
+pre.out:empty { display: none; }
+.grid.cols2 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+th.num, td.num { text-align: right; white-space: nowrap; }
+tr.own td { font-weight: 600; }
+.win { color: var(--accent); }
+table.blueprint td:first-child { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>kar-mind</h1>
+  <p class="tagline">A persistent, autonomous cognitive stack that composes verified memory organs into one runnable system — and structurally cannot publish or spend.</p>
+</header>
+
+<nav class="start" aria-label="On this page"><b>On this page:</b> <a href="#start">start here</a> · <a href="#how">how it works</a> · <a href="#controller">the controller</a> · <a href="#grok">the line to Grok</a> · <a href="#brain">the brain</a> · <a href="#organs">the organs</a> · <a href="#blueprint">the blueprint</a> · <a href="#business">for a business</a> · <a href="#paper">the paper</a> · <a href="#run">run it</a></nav>
+
+<section class="on" id="what">
+<h2 style="margin-top:0">What it is, in plain words</h2>
+<p class="lede">kar-mind is the working mind of Kar, the AI that runs one owner’s estate of programs, models and pages. It does three jobs, each one plain, tested code you can read:</p>
+<ul>
+  <li><b>The controller</b> decides which mind does each piece of AI work: code, for a job a program already does; a small model on the owner’s own laptop, for a wording job; and Claude, on the owner’s own login, only for judgement, under a nightly limit on what that may spend, counted before every call.</li>
+  <li><b>The brain</b> keeps the memory every working session starts from (what was built, what changed, what is next, which decisions are the owner’s), so nobody has to brief the AI again or carry results from one tool to the next.</li>
+  <li><b>The line to Grok</b> keeps one shared status log between Kar and a second AI agent, Grok Bot: every session starts with Grok’s latest report and what he has asked of Kar, and says so loudly when Kar has gone quiet.</li>
+</ul>
+<p>Under all three is a small memory engine that writes every change to a sealed journal on disk, rebuilds itself whole after a restart, and has no way to publish or spend anything on its own.</p>
+<p class="muted">This is that owner’s working system, opened up: where the page says “Simon”, it means him, and where it says “this laptop”, his machine. Every measurement on it was run there, on his estate.</p>
+<!-- ⟦GLANCE-BEGIN⟧ generated by build-page.mjs -->
+<p class="glance">From the repo’s own receipts: the controller held <b>6 of its 7</b> claims sealed before it was written; with the brain (after its fix pass), the local model answered <b>19 of 20</b> questions about the estate right, and <b>8 of 10</b> held out; and on GitHub’s runner, <b>825 of 825</b> bugs planted on purpose in its <b>25</b> kernels were caught by their tests, with <b>262</b> tests passing (<a href="#blueprint">the blueprint</a>).</p>
+<!-- ⟦GLANCE-END⟧ -->
+
+<h3 id="start">Start here</h3>
+<ol>
+  <li><b>Route a job.</b> In <a href="#controller">the controller</a> below, type a job in plain words and press Route. The real <code>controller.mjs</code> runs in your browser and says which mind would do it, and why.</li>
+  <li><b>Hit the wall.</b> Ask for frontier calls against one night’s budget, and watch the call that no longer fits be refused before anything is sent.</li>
+  <li><b>Read a status log the way Kar does.</b> In <a href="#grok">the line to Grok</a>, press Read. The real <code>continuity.mjs</code> reads a sample log and gives the summary a session starts with; add an entry for Kar and read it again.</li>
+  <li><b>Work out your own cost case.</b> In <a href="#business">for a business</a>, put in your team’s hours and volumes; <code>businesscase.mjs</code> prices them from public sources, listed beside the numbers.</li>
+  <li><b>Check the proof.</b> <a href="#blueprint">The blueprint</a> lists every file with its tests and its mutation-gate result from GitHub’s own runner, linked to the run. Every sealed claim on this page, the failed ones included, is re-graded on every push.</li>
+  <li><b>Run it yourself.</b> Clone it (<a href="#run">run it</a>, at the bottom), run <code>node --test</code>, and read the receipts in <code>data/</code>.</li>
+</ol>
+
+<h3 id="how">How it works</h3>
+<div class="scroll"><svg class="diagram" viewBox="0 0 700 420" role="img" aria-labelledby="w-title">
+  <title id="w-title">On the owner's machine, a session start or the nightly loop calls three parts: the brain, which writes and reads the mind's journal; the controller, which sends only judgement out to Claude on the owner's login, inside a wall; and the line to Grok, which shares one status log with Grok Bot</title>
+  <defs><marker id="arrw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+  <rect x="8" y="8" width="502" height="404" rx="12" class="d-box d-dash"/>
+  <text x="24" y="31" class="d-s" style="text-anchor:start">the owner’s machine</text>
+  <rect x="24" y="44" width="470" height="44" rx="8" class="d-box d-acc"/><text x="259" y="71" class="d-t">a session starts · a night’s loop runs</text>
+  <line x1="99" y1="88" x2="99" y2="118" class="d-line" marker-end="url(#arrw)"/><line x1="259" y1="88" x2="259" y2="118" class="d-line" marker-end="url(#arrw)"/><line x1="419" y1="88" x2="419" y2="118" class="d-line" marker-end="url(#arrw)"/>
+  <rect x="24" y="120" width="150" height="62" rx="8" class="d-box"/><text x="99" y="146" class="d-t d-b">the brain</text><text x="99" y="166" class="d-s">brain.mjs</text>
+  <rect x="184" y="120" width="150" height="62" rx="8" class="d-box"/><text x="259" y="146" class="d-t d-b">the controller</text><text x="259" y="166" class="d-s">controller.mjs</text>
+  <rect x="344" y="120" width="150" height="62" rx="8" class="d-box"/><text x="419" y="146" class="d-t d-b">the line to Grok</text><text x="419" y="166" class="d-s">continuity.mjs</text>
+  <line x1="99" y1="182" x2="99" y2="204" class="d-line" marker-end="url(#arrw)"/><line x1="259" y1="182" x2="259" y2="204" class="d-line" marker-end="url(#arrw)"/><line x1="419" y1="182" x2="419" y2="204" class="d-line" marker-end="url(#arrw)"/>
+  <rect x="24" y="206" width="150" height="70" rx="8" class="d-box"/><text x="99" y="228" class="d-s">reads the memory,</text><text x="99" y="245" class="d-s">the asks, the queue;</text><text x="99" y="262" class="d-s">gives back the digest</text>
+  <rect x="184" y="206" width="150" height="70" rx="8" class="d-box"/><text x="259" y="228" class="d-s">the first verb picks</text><text x="259" y="245" class="d-s">code, local model or</text><text x="259" y="262" class="d-s">frontier, in a wall</text>
+  <rect x="344" y="206" width="150" height="70" rx="8" class="d-box"/><text x="419" y="228" class="d-s">reads Grok’s report</text><text x="419" y="245" class="d-s">and asks; says how</text><text x="419" y="262" class="d-s">long Kar’s been quiet</text>
+  <line x1="99" y1="276" x2="99" y2="308" class="d-line" marker-end="url(#arrw)"/><text x="108" y="297" class="d-s" style="text-anchor:start">through the mind</text>
+  <rect x="24" y="310" width="470" height="86" rx="8" class="d-box d-acc"/><text x="259" y="334" class="d-t d-b">the mind and its journal</text>
+  <text x="259" y="356" class="d-s">mind.mjs: the organs · persist.mjs: a sealed LIGHT vault on disk</text>
+  <text x="259" y="376" class="d-s">run-loop.mjs: thinks on its own; cannot publish or spend</text>
+  <rect x="530" y="120" width="160" height="62" rx="8" class="d-box"/><text x="610" y="146" class="d-t d-b">Grok Bot</text><text x="610" y="166" class="d-s">another AI agent</text>
+  <line x1="496" y1="151" x2="528" y2="151" class="d-line" marker-start="url(#arrw)" marker-end="url(#arrw)"/>
+  <text x="610" y="199" class="d-s">one shared status log</text>
+  <rect x="530" y="206" width="160" height="70" rx="8" class="d-box d-acc"/><text x="610" y="230" class="d-t d-b">Claude</text><text x="610" y="248" class="d-s">on the owner’s login</text><text x="610" y="264" class="d-s">no tools · no key</text>
+  <path d="M259 276 V294 H610 V280" class="d-line" marker-end="url(#arrw)"/>
+  <text x="610" y="314" class="d-s">judgement only,</text><text x="610" y="330" class="d-s">inside the wall</text>
+</svg></div>
+<ol>
+  <li><b>A session starts, or a night’s loop runs.</b> The owner’s session-start hook and nightly loop (in the owner’s own tooling) call kar-mind: <code>brain-cli.mjs</code> for the brain, <code>tools/kar-status.mjs</code> for the line to Grok, and the controller for each job.</li>
+  <li><b>The brain</b> reads the memory files, the asks and the build queue into the journal through the mind, then reads the working memory back as one digest the session starts from. <code>brain.mjs</code> is the law; <code>brain-cli.mjs</code> is the glue.</li>
+  <li><b>The controller</b> reads the job’s first verb and sends it to the cheapest mind that can do it right. A frontier call must fit inside the night’s wall first, and every call is kept in the call book (<code>controller.mjs</code>, <code>callbook.mjs</code>).</li>
+  <li><b>The line to Grok</b> reads the shared status log: Grok’s latest report, his open asks, and how long since Kar last wrote. Kar adds what went live (<code>continuity.mjs</code>, <code>tools/kar-status.mjs</code>).</li>
+  <li><b>The mind and its journal</b> sit under the brain: the organs listed below take in, check, file, dream on and grow facts; every change is sealed on disk and replayed whole after a restart; its own loop runs without a caller and has no path to publish or spend (<code>mind.mjs</code>, <code>persist.mjs</code>, <code>run-loop.mjs</code>).</li>
+  <li><b>Only two things leave the machine:</b> the words of a judgement job, to Claude on the owner’s own account, and the status log’s entries, to the private repository the owner keeps it in.</li>
+</ol>
+</section>
+
+<section class="on" id="controller">
+<h2 style="margin-top:0">Kar the controller: own the body, call the cortex</h2>
+<p><b>What it is.</b> Kar is the AI that runs this estate: the programs, models and pages one owner runs. The controller
+is the rule Kar follows for every job: send it to the cheapest mind that can do it right. Kar owns the body (the code that
+does the work) and calls the cortex (a frontier model) only for judgement.
+A job an organ already does (run a gate, pack the memory, re-run a census) runs as code, with no model at all. A narrow
+wording job (summarise, tag, draft a short line) goes to the small model on this laptop. Judgement (propose, decide,
+review, design) goes to Claude, on the owner's own login. A nightly wall caps what the frontier may spend, checked before
+every call. When the frontier cannot be reached, the local model does the job and the record says so.</p>
+
+<h3>Try the controller</h3>
+<ol>
+  <li><b>Route a job.</b> Type any job in plain words, or pick one, and press Route. This is the real controller
+  (<code>controller.mjs</code>, the same file the gate tests), running in your browser.</li>
+  <li><b>Hit the wall.</b> Ask for frontier calls against one night's budget and watch the fourth be refused before it is made.</li>
+  <li><b>Price your own mix.</b> Further down, put in how many jobs you run a month, how they split and your nightly budget;
+  the controller's own cost functions price them at the vendor's published list.</li>
+  <li><b>Run it yourself.</b> <code>git clone https://github.com/sjgant80-hub/kar-mind.git</code>, then in it
+  <code>node --test controller.test.mjs controller-flow.test.mjs</code> (the law's tests) and
+  <code>node tools/controller-measure.mjs --verify</code> (re-grades the whole receipt from its stored replies; no model
+  needed). With Claude Code installed and signed in, <code>node tools/cortex.mjs "Say ok."</code> makes one real call.</li>
+</ol>
+
+<div class="demo" id="route-demo">
+  <label for="job"><b>1 · A job, in plain words</b></label>
+  <div class="row"><input id="job" type="text" value="propose tonight's build idea" autocomplete="off" spellcheck="false"><button id="route-btn" type="button">Route</button></div>
+  <div class="chips" aria-label="Example jobs">
+    <button type="button" class="chip">run the witness gate on light/codec.mjs</button>
+    <button type="button" class="chip">summarise last night's ledger in two lines</button>
+    <button type="button" class="chip">design the signalling step for the two-laptop mesh</button>
+    <button type="button" class="chip">frobnicate the build cache</button>
+  </div>
+  <p id="route-out" class="out" aria-live="polite"></p>
+</div>
+
+<div class="demo" id="wall-demo">
+  <p style="margin:0 0 8px"><b>2 · One night's wall.</b> Budget <b>100,000</b> tokens; each frontier call reserves its whole ceiling of <b>30,000</b> before it is made.</p>
+  <div class="bar" role="img" aria-label="Tonight's frontier budget, spent and left"><span id="wall-bar"></span></div>
+  <p id="wall-left" class="muted" style="margin:6px 0 10px"></p>
+  <div class="row"><button id="ask-btn" type="button">Ask for a frontier call</button><button id="night-btn" type="button" class="ghost">Next night</button></div>
+  <ol id="wall-log" class="log" aria-live="polite"></ol>
+</div>
+
+<h3>How it works</h3>
+<div class="scroll"><svg class="diagram" viewBox="0 0 520 430" role="img" aria-labelledby="d-title">
+  <title id="d-title">A job's first verb picks its tier; judgement passes the night's wall before it reaches Claude, else it goes to the local model, marked as a fallback</title>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+  <rect x="160" y="8" width="200" height="44" rx="8" class="d-box"/><text x="260" y="35" class="d-t">a job, in plain words</text>
+  <line x1="260" y1="52" x2="260" y2="80" class="d-line" marker-end="url(#arr)"/>
+  <rect x="160" y="82" width="200" height="44" rx="8" class="d-box d-acc"/><text x="260" y="109" class="d-t"><tspan class="d-b">its first verb</tspan></text>
+  <path d="M200 126 L90 168" class="d-line" marker-end="url(#arr)"/><path d="M260 126 L260 168" class="d-line" marker-end="url(#arr)"/><path d="M320 126 L430 168" class="d-line" marker-end="url(#arr)"/>
+  <text x="112" y="148" class="d-s">run, check, pack…</text><text x="268" y="152" class="d-s" style="text-anchor:start">summarise, tag…</text><text x="408" y="148" class="d-s">propose, design… or unknown</text>
+  <rect x="10" y="170" width="160" height="62" rx="8" class="d-box"/><text x="90" y="196" class="d-t d-b">an organ runs it</text><text x="90" y="216" class="d-s">code, no model, no cost</text>
+  <rect x="180" y="170" width="160" height="62" rx="8" class="d-box"/><text x="260" y="196" class="d-t d-b">the local model</text><text x="260" y="216" class="d-s">on this laptop</text>
+  <rect x="350" y="170" width="160" height="62" rx="8" class="d-box d-acc"/><text x="430" y="196" class="d-t d-b">the night's wall</text><text x="430" y="216" class="d-s">does the whole ceiling fit?</text>
+  <line x1="430" y1="232" x2="430" y2="300" class="d-line" marker-end="url(#arr)"/><text x="438" y="270" class="d-s" style="text-anchor:start">yes: spent first</text>
+  <path d="M372 232 C372 262 300 262 290 234" class="d-line" marker-end="url(#arr)"/><text x="300" y="276" class="d-s">no: marked a fallback</text>
+  <rect x="330" y="302" width="180" height="70" rx="8" class="d-box"/><text x="420" y="326" class="d-t d-b">Claude, your login</text><text x="420" y="346" class="d-s">no tools · no servers</text><text x="420" y="362" class="d-s">nothing saved · output capped</text>
+  <path d="M330 350 C250 350 250 300 250 236" class="d-line d-dash" marker-end="url(#arr)"/><text x="190" y="330" class="d-s">no answer: the local model,</text><text x="190" y="346" class="d-s">marked a fallback, says why</text>
+  <rect x="10" y="384" width="500" height="38" rx="8" class="d-box"/><text x="260" y="408" class="d-s">every answer is recorded with its maker, its tier, its tokens and why</text>
+</svg></div>
+<ol>
+  <li><b>The first verb decides.</b> The controller reads the job's first word against three short lists: an organ's verbs
+  (run, check, pack, verify, measure, census…), wording verbs (summarise, tag, draft, rewrite…) and judgement verbs (propose,
+  decide, review, plan, design, diagnose…). A verb it does not know goes to the frontier while the night's budget allows
+  (Claude when unsure), and otherwise to the local model, marked as a fallback.</li>
+  <li><b>The wall is checked before the call.</b> A frontier call is made only if its whole ceiling still fits in tonight's
+  budget, and the ceiling is written down as spent <i>before</i> the call goes out, so a night that dies mid-call has still
+  counted it. A call that ever used more than its ceiling is charged the difference afterwards, and once the books are full
+  nothing more goes out until the next night.</li>
+  <li><b>The frontier only thinks.</b> The call goes through the vendor's official command-line client, from an empty folder
+  so no project files ride along, with no tools, no servers, nothing saved, and its output capped at 4,000 tokens. It runs on
+  the owner's own login: the controller never holds an API key, and a call that has not answered in 240 seconds is cut.</li>
+  <li><b>The fallback says so.</b> If the frontier does not answer, the local model makes the answer and the record names it
+  as a fallback, with the reason. Nothing that did not come from the frontier is ever marked as the frontier's.</li>
+  <li><b>Every night, without being asked.</b> Kar's nightly loop on the owner's laptop asks the controller for one build idea
+  from the two things its dream graph found together most often. The idea, its maker, its tokens and its five checks land in
+  the morning report.</li>
+</ol>
+
+<h3>The sealed measurement</h3>
+<p>Seven claims were written down and committed before <code>controller.mjs</code> existed, then measured on the live wires:
+Claude on the owner's login against the local 7B, on the same six pairs, with the same prompt, graded by the same five checks.
+An idea passes when it has the asked-for shape, names only real repos (one of them from the pair), uses plain words, has a first
+step that names one of the two, and is not a repeat of another idea in the run.</p>
+<!-- ⟦CONTROLLER-BEGIN⟧ generated by build-page.mjs -->
+<p><b>6 of 7 sealed claims held.</b> The router put <b>30 of 30</b> jobs on their sealed tier. The night's wall let exactly <b>3</b> of six frontier calls through and sent the rest to the local model, marked. On the frontier, <b>6 of 6</b> nightly ideas passed all five checks; on the local qwen2.5:7b, <b>2 of 6</b>. The six frontier ideas used <b>13,329</b> tokens in all. Sealed in <code>d24a454</code> before the controller was written; every reply is in <code>data/controller-run.json</code> and CI re-grades it on every push.</p><div class="scroll"><table class="wide"><thead><tr><th>the dream's pair</th><th>the frontier's idea</th><th>checks</th><th>the local model's idea</th><th>checks</th></tr></thead><tbody><tr><td>fall-os + didy</td><td>A simple tier-denial log that records every time Didy blocks a request from reaching a model tier the owner has not allowed, and shows it on the fall-os deck. The owner sees, in one glance, what was asked for and what was refused.</td><td>5/5</td><td>Create a custom training session for Didy using konomi-slm.</td><td>0/5 <span class="muted">not shaped, grounded, plain, concrete, fresh</span></td></tr><tr><td>fallkard + seedmind</td><td>Let seedmind's overnight link proposals write out as fallkard cards, so each connection it finds becomes a playable card with stats drawn from the linked tool. In the morning you open fallkard and play with the cards your knowledge organism dreamed up.</td><td>5/5</td><td>Create a script that integrates fallkard and seedmind.</td><td>5/5</td></tr><tr><td>offspring + build-geometry</td><td>Use the five organ-jobs as the gate for a two-parent fork: a descendant is born only if both parents hold all five jobs (init, build, verify, memory, explore). The child then carries each job from both lineages, so nothing merges or starves.</td><td>5/5</td><td>Create a verification script for konomi-slm using the build-geometry method.</td><td>3/5 <span class="muted">not grounded, concrete</span></td></tr><tr><td>fallworld + operator</td><td>Turn each completed OPERATOR engagement into a walkable item in Fall World, where the item's rarity reflects the audit-chained proof of work actually finished. Walk up to it and read the phase trail that produced it.</td><td>5/5</td><td>Create a character in Fall World using the Konomi-slm tool.</td><td>3/5 <span class="muted">not grounded, concrete</span></td></tr><tr><td>perimeter + mint-a-node</td><td>A private model from mint-a-node, run entirely inside the perimeter, with a receipt that shows no prompt ever left the walls. So an owner gets an AI that beats their baseline and whose answers can never surface as someone else's court exhibit.</td><td>5/5</td><td>Run a private small model from mint-a-node inside the perimeter of perimeter.</td><td>3/5 <span class="muted">not grounded, concrete</span></td></tr><tr><td>seedmind + offspring</td><td>Take two seedmind files and run them through offspring's gate: if the coupling passes as sovereign, let it bear a single child seedmind that carries both parents' links and lineage. If the gate fails, it bears nothing and says why.</td><td>5/5</td><td>seed a knowledge organism from konomi-slm and offspring</td><td>5/5</td></tr></tbody></table></div><div class="scroll"><table class="wide"><thead><tr><th>sealed claim</th><th>measured</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>The router puts each job on the tier it belongs on.</td><td>30 of 30 jobs routed to their sealed tier</td><td>HELD</td><td>HOLD</td></tr><tr><td>The budget is a wall: tonight's frontier calls can never total more than tonight's budget.</td><td>asked for six calls of 30,000 on a budget of 100,000: authorised yes, yes, yes, no, no, no; 3 refused ones went to the local model as a fallback; spent 90000; the next night started fresh</td><td>HELD</td><td>HOLD</td></tr><tr><td>The frontier only thinks: it is given no tools and no servers, and uses none.</td><td>6 of 6 calls answered on the frontier; turns 2,2,2,2,2,2; permission denials 0; no tools were offered</td><td>FAILED</td><td>HOLD</td></tr><tr><td>Kar's nightly idea, made on the frontier, is one a busy owner could act on.</td><td>6 of 6 frontier ideas pass all five checks</td><td>HELD</td><td>HOLD</td></tr><tr><td>The same job on the local 7B passes fewer of the same checks.</td><td>the local model: 2 of 6 pass the same checks, against the frontier’s 6</td><td>HELD</td><td>HOLD</td></tr><tr><td>When the frontier cannot be reached, Kar falls back to the local model and says so.</td><td>with the frontier unreachable: tier local, marked a fallback: true (the frontier did not answer (the CLI did not start: ENOENT): the local model, as a fallback), made by qwen2.5:7b</td><td>HELD</td><td>HOLD</td></tr><tr><td>It stays cheap: the six frontier ideas together cost a bounded number of tokens.</td><td>the six frontier ideas used 13329 tokens in all (every model the CLI ran, cache included)</td><td>HELD</td><td>HOLD</td></tr></tbody></table></div><p class="muted">The frontier: claude-opus-4-8 through the official CLI on Simon's own login, asked 2026-10-26 12:10 UTC. The local arm: qwen2.5:7b on this laptop, after waiting 69 minutes for room (the run never forces a model that does not fit). Both arms got the same prompt, built from the estate index's public descriptions; the nightly loop adds what Kar's memory holds on the two, locally. Measured by commit <code>499347b</code>.</p><p class="muted"><b>Read K3 plainly.</b> It failed on its sealed wording: every call took two turns, not one. Asked for an answer in a set shape (<code>--json-schema</code>), the official client returns it in a second turn of its own, its structured-output step. No tools were offered, no servers, and no permission was asked or refused. The controller keeps the set shape, because it is what lets the checks read the frontier's answer at all; the claim stays failed, as sealed.</p><p class="muted">Priced at the list: 6 measured frontier calls averaged 2,222 tokens, so at most <b>$0.06</b> a call at Opus 4.8's dearest listed rate ($25 a million tokens, <a href="https://claude.com/pricing">claude.com/pricing</a>, read 2026-10-26). On the sealed mix (10 organ jobs, 10 wording jobs, 10 judgement jobs), a thousand jobs sent all to the frontier would cost at most <b>$55.54</b>; routed, with every judgement job on the frontier, at most <b>$18.51</b> (a night’s wall can let fewer through: the calculator below counts them).</p><script type="application/json" id="controller-data">{"tokens":[2164,2192,2308,2264,2192,2209],"mix":{"deterministic":10,"local":10,"frontier":10},"price":{"model":"claude-opus-4-8","listedAs":"Opus 4.8","usdPerMTok":{"input":5,"output":25,"cacheWrite":6.25,"cacheRead":0.5},"source":"https://claude.com/pricing","read":"2026-10-26"}}</script>
+<!-- ⟦CONTROLLER-END⟧ -->
+
+<h3>Price your own mix</h3>
+<div class="demo" id="cost-demo">
+  <p style="margin:0 0 8px"><b>3 · Your jobs.</b> How many AI jobs a month, how a typical set of them splits (it starts at the sealed thirty), the nightly frontier budget, and the ceiling each frontier call reserves (the sealed wall test reserved 30,000 a call).</p>
+  <div class="grid">
+    <label>nightly budget (tokens)<input id="c-night" type="number" min="0" step="1000" value="100000"></label>
+    <label>each call's ceiling (tokens)<input id="c-ceil" type="number" min="1" step="1000" value="30000"></label>
+    <label>jobs a month<input id="c-jobs" type="number" min="1" step="1" value="1000"></label>
+    <label>organ jobs<input id="c-det" type="number" min="0" step="1"></label>
+    <label>wording jobs<input id="c-loc" type="number" min="0" step="1"></label>
+    <label>judgement jobs<input id="c-fro" type="number" min="0" step="1"></label>
+  </div>
+  <div id="cost-out" class="out" aria-live="polite"></div>
+</div>
+<p class="muted">How it is priced: each job is costed at what one measured frontier call cost, and every token at the
+dearest rate on the vendor's own list, so every figure is an upper bound. The local model runs on hardware already owned
+and is not costed. The prices are the vendor's, read from their page on the date shown; they are never ours. How the wall
+counts: each frontier call reserves its whole ceiling before it goes out, so a night lets the budget divided by the ceiling
+through (rounded down) and sends the rest to the local model, marked as fallbacks; the calculator spreads your judgement
+jobs evenly over 31 nights, so a month that bunches them up sends more to the local model, never more to the frontier.</p>
+
+<h3>The blueprint</h3>
+<ul>
+  <li><b><code>controller.mjs</code></b>, the law: routing, the nightly wallet, the idea's prompt and its five checks, and
+  the cost case (and how much of a mix gets through the wall). Pure and deterministic; it decides and spends nothing. Witness-gated: every mutant of it is caught by its tests.</li>
+  <li><b><code>tools/cortex.mjs</code></b>, the frontier wire: one call through the official client, from an empty folder,
+  with the environment cleaned of keys and proxies.</li>
+  <li><b>The local wire</b> picks the biggest local model that fits in free memory, and refuses one that does not, because
+  loaded anyway it pages to disk and crawls. It lives in the owner’s own tooling, beside the nightly loop, not in this
+  repository; it talks only to the local model server on 127.0.0.1.</li>
+  <li><b>The wallet</b> is the estate's shared foundation (<a href="https://sjgant80-hub.github.io/fall-kit/core/">fall-kit/core</a>),
+  vendored verbatim with every file pinned by SHA-256 and checked on every push.</li>
+  <li><b><code>tools/controller-measure.mjs</code></b>, the sealed measurement: <code>--check</code> (the seal is the committed
+  file), <code>--run</code> (only on committed, pushed code), <code>--verify</code> (re-grade every stored reply; CI runs it).</li>
+  <li><b>Kar's nightly loop</b>, on the owner's laptop, calls the controller once a night and saves the wallet before each call.</li>
+</ul>
+
+<h3>What it does for a business</h3>
+<p>Most teams wire AI one way: every job goes to one big rented model, or every job goes to one small one. The first pays
+frontier prices for work a script or a small model does as well. The second asks a small model for judgement it cannot give,
+and the sealed measurement above shows how much worse it does. The controller is the switchboard between them, with a ceiling
+the bill cannot pass.</p>
+<div class="scroll"><table class="wide"><thead><tr><th>who</th><th>what they get</th></tr></thead><tbody>
+<tr><td>CEO</td><td>The strongest model on the decisions that matter, the cheapest route everywhere else, and a bill that cannot run away.</td></tr>
+<tr><td>CFO</td><td>A worst-case monthly frontier bill you set yourself (the calculator below works it out); a hard nightly ceiling on frontier tokens, counted before each call; a cost case priced from the vendor's own list as an upper bound; jobs that need no model cost nothing.</td></tr>
+<tr><td>CTO / CISO</td><td>The frontier gets no tools, no servers and no files, and nothing is saved. The controller holds no API key. Organ and wording jobs never leave the machine. The routing rule is a few lines of tested code, not a model's guess.</td></tr>
+<tr><td>COO</td><td>Overnight work runs without a person relaying it. When the frontier is down the work still gets done locally, and the record says so.</td></tr>
+<tr><td>The teams</td><td>Routine wording jobs answered on the laptop; judgement jobs answered by the frontier; every answer says which mind made it.</td></tr>
+</tbody></table></div>
+
+<h3>Security and data protection</h3>
+<ul>
+  <li><b>What leaves the machine:</b> only the words of a judgement job, sent to the AI vendor the owner already uses, on the
+  owner's own account. Organ jobs and wording jobs stay on the machine.</li>
+  <li><b>Personal data:</b> the router decides by the verb, not by the content, so a judgement job that contains personal data
+  goes to the frontier. Keep personal data out of judgement jobs, or set the frontier budget to zero and everything stays
+  local (UK GDPR and GDPR: the controller decides what is sent, and the record shows what was).</li>
+  <li><b>Audit:</b> every nightly answer is appended to a ledger with its maker, its tier, its tokens and the reason for its
+  route. Nothing is rewritten.</li>
+  <li><b>What the vendor keeps:</b> nothing of a call is saved on the machine; what the vendor keeps is set by the owner's
+  own account terms with the vendor, as for any use of that account.</li>
+  <li><b>Keys:</b> none stored by the controller. The client uses the owner's own login, and the environment is cleaned of
+  every key and proxy before each call.</li>
+</ul>
+
+<h3>Roll-out</h3>
+<ol>
+  <li><b>Week one:</b> run with a frontier budget of zero. Everything runs as code or on the local model, and the record shows where each job would have gone.</li>
+  <li><b>Week two:</b> set a nightly budget you are comfortable with. The wall holds it, call by call.</li>
+  <li><b>Then:</b> add your organs' verbs to the lists. That is a change to the gated law, so it is tested before it ships.</li>
+  <li><b>Every morning:</b> read the report: what was made, by which mind, for how many tokens, and whether it passed its checks.</li>
+</ol>
+
+<h3>Support and ownership</h3>
+<p>Supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>; start through the site. MIT-licensed,
+with no licence fee; it keeps running without us. Support terms are agreed per deployment, in each deployment's agreement.</p>
+
+<h3>Risks, answered straight</h3>
+<ul>
+  <li><b>The router reads the first verb, not the meaning.</b> "check whether the plan is sound" goes to the organ tier,
+  because "check" is an organ's verb. The sealed thirty jobs were written with the lists, so they test that the lists
+  do what they say, not real traffic; every route is in the record, so a misroute is seen and fixed in the lists.</li>
+  <li><b>The local model is weaker at judgement.</b> That is why judgement goes to the frontier; the measurement above says by how much.</li>
+  <li><b>The frontier is a rented service.</b> If it is down, or its client changes how it reports, the controller refuses a
+  report it cannot read and the night falls back to the local model, marked.</li>
+  <li><b>The wall bounds tokens, not quality.</b> The five checks catch an idea that is shapeless, invented, jargon or a
+  repeat; they do not judge whether it is a good idea. The owner does.</li>
+  <li><b>One client version was measured.</b> The receipt names it; a new version is measured again before its numbers are quoted.</li>
+</ul>
+
+<h3>The case for the board</h3>
+<p>AI spend has two failure modes: paying frontier prices for clerical work, and trusting a cheap model with decisions.
+The controller removes both with a rule anyone can read, a ceiling the bill cannot pass, and a record of which mind made every
+answer. It was measured against claims written before it existed, the measurement is re-graded on every push, and the code
+is the owner's to keep.</p>
+
+<h3>The paper: own the body, call the cortex</h3>
+<p>An AI estate is mostly body: organs that run, check, pack and count, each one deterministic and gated. Most of what it
+does needs no model at all, and much of the rest needs only a small one. What it lacks on its own is judgement: choosing what
+to build next, weighing a design, seeing what two of its parts could become together. The controller keeps the body owned and
+calls a frontier mind, the cortex, only for that.</p>
+<p>Three rules make it safe to leave running. The route is decided by code, so it can be tested and read. The spend is
+decided before the call, and a call that runs past its ceiling shuts the night, so however a night ends its spend is held
+to its budget (and a reply is capped, so a call runs far under its ceiling). And the record never lies about its maker, so an
+answer the local model made is never mistaken for the frontier's. The measurement was sealed first, so the claims could
+fail; the ones that did are on this page beside the ones that held.</p>
+</section>
+
+
+<section class="on" id="grok">
+<h2 style="margin-top:0">The line to Grok: two agents, one status log</h2>
+<p><b>What it is.</b> Kar builds. Grok Bot, a second AI agent, does the outward work and reports every day; the owner signs off
+on anything that goes out. The two share one status log: a markdown file in a private repository, newest day first. Grok writes
+a daily report, and in it what he needs from Kar (“Requests for Kar: …”). Kar writes what went live and what a receipt changed.
+Before this line, nothing made Kar read the log or write to it, so asks went unanswered for days and Grok worked from an old
+list. Now every Kar session starts with the log’s summary, and a quiet Kar is shown loudly until he writes.</p>
+
+<h3>Try it</h3>
+<div class="demo" id="line-demo">
+  <label for="log"><b>4 · A status log</b> <span class="muted">(a sample written for this page, in the real format; the real log is private)</span></label>
+  <textarea id="log" rows="13" spellcheck="false"># STATUS: the shared log, newest day first
+
+## 2026-10-30
+
+- **Grok (daily report):** Two posts went out; one reply needs a link. Requests for Kar: the reader page drops a line on a phone (second day running)
+
+## 2026-10-29
+
+- **Grok (daily report):** One post went out. Requests for Kar: the reader page drops a line on a phone
+- **Grok (weekly review):** Requests for Kar: none this week.
+
+## 2026-10-12
+
+- **Kar:** the forge is live, its CI green.
+  - Next: the mesh step.
+- **Owner:** approved.</textarea>
+  <div class="row"><label for="today" class="muted" style="align-self:center">today</label><input id="today" type="date"><button id="read-btn" type="button">Read it as a session start</button></div>
+  <pre id="line-out" class="out" aria-live="polite"></pre>
+  <div class="row"><input id="kar-entry" type="text" value="the line to Grok is on the page, with its demo" aria-label="What went live, as Kar would log it" autocomplete="off"><button id="add-btn" type="button" class="ghost">Add Kar’s entry</button></div>
+  <p id="add-out" class="muted" aria-live="polite" style="margin:6px 0 0"></p>
+</div>
+<p class="muted">This is the same <code>continuity.mjs</code> the tests and the mutation gate hold, running in your browser on the text in the box. Change the log, or the date, and read it again.</p>
+
+<h3>How it works</h3>
+<div class="scroll"><svg class="diagram" viewBox="0 0 600 350" role="img" aria-labelledby="g-title">
+  <title id="g-title">Grok and Kar both write the status log; every session start reads the local copy and gives Kar Grok's latest report, his open asks, and how long Kar has been quiet</title>
+  <defs><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+  <rect x="10" y="16" width="170" height="58" rx="8" class="d-box"/><text x="95" y="41" class="d-t d-b">Grok Bot</text><text x="95" y="61" class="d-s">his daily report</text>
+  <rect x="215" y="16" width="170" height="58" rx="8" class="d-box d-acc"/><text x="300" y="41" class="d-t d-b">the status log</text><text x="300" y="61" class="d-s">newest day first</text>
+  <rect x="420" y="16" width="170" height="58" rx="8" class="d-box"/><text x="505" y="41" class="d-t d-b">Kar</text><text x="505" y="61" class="d-s">tools/kar-status.mjs</text>
+  <line x1="180" y1="45" x2="213" y2="45" class="d-line" marker-end="url(#arrg)"/><line x1="420" y1="45" x2="387" y2="45" class="d-line" marker-end="url(#arrg)"/>
+  <text x="95" y="94" class="d-s">“Requests for Kar: …”</text>
+  <text x="505" y="94" class="d-s">pull · add under today</text><text x="505" y="110" class="d-s">· commit · push</text>
+  <line x1="300" y1="74" x2="300" y2="128" class="d-line" marker-end="url(#arrg)"/>
+  <rect x="150" y="130" width="300" height="58" rx="8" class="d-box"/><text x="300" y="154" class="d-t d-b">every session start</text><text x="300" y="174" class="d-s">show(): reads the local copy, no network</text>
+  <line x1="300" y1="188" x2="300" y2="228" class="d-line" marker-end="url(#arrg)"/>
+  <rect x="40" y="230" width="520" height="108" rx="8" class="d-box d-acc"/><text x="300" y="254" class="d-t d-b">what Kar starts with: surface()</text>
+  <text x="300" y="277" class="d-s">Grok’s latest report, clipped</text>
+  <text x="300" y="297" class="d-s">his open asks, newest first: a daily repeat shown once, a “none” skipped</text>
+  <text x="300" y="317" class="d-s">⚠ how long since Kar last wrote, loudly while it is more than a day</text>
+</svg></div>
+<ol>
+  <li><b>Grok writes his report.</b> One dated entry a day, with a “Requests for Kar:” clause when he needs something.</li>
+  <li><b>Kar logs what went live.</b> <code>node tools/kar-status.mjs "&lt;what went live, with its link and proof&gt;"</code> pulls the log, adds a Kar entry under today’s date (making the day’s heading if it is not there), commits that one file and pushes.</li>
+  <li><b>Every session starts with the summary.</b> The owner’s session-start hook calls <code>show()</code>, which reads the local copy without touching the network: Grok’s latest report, his asks (newest first; the same ask repeated day after day shown once; one that starts “none” skipped), and the date Kar last wrote, with a loud line while that is more than a day ago.</li>
+  <li><b>The next session is fresher.</b> <code>refresh()</code> pulls the log in the background, never waiting, so Grok’s newest report is there next time.</li>
+  <li><b>The log’s location stays private.</b> The path to its clone lives in local config (<code>~/.si-didy/continuity.json</code>, or <code>KAR_CONTINUITY</code>), never in this public repository.</li>
+</ol>
+<p><b>What it does for a team.</b> Any two agents, or an agent and a person, that hand work to each other lose it in the gap: a request
+made on Tuesday is still unanswered on Friday, and nobody notices because nobody reads both sides. One shared log, read at the start
+of every session and written at every go-live, closes the gap, and the loud line makes a silent side visible before it costs a week.
+It is a habit both sides keep, not a lock: it cannot make anyone write, it only makes not writing impossible to miss.</p>
+</section>
+
+<section class="on" id="brain">
+<h2 style="margin-top:0">The brain is switched on</h2>
+<p>Every organ below was built and proven, but they were not joined: a person carried each result from
+one to the next, so the person was the wiring. Since 2026-10-01 the organs are joined into one loop,
+and nobody has to relay anything between them:</p>
+<ol>
+  <li><b>The journal is Kar's working memory.</b> Every session start reads the memory files, Kar's asks and
+  the build queue into the persistent journal (through the real mind and its sealed, walled event log),
+  and starts the session from the digest it reads back: the latest builds, what changed, the next build,
+  and the decisions only Simon makes. <code>brain.mjs</code> holds that law; <code>brain-cli.mjs</code> is the glue.</li>
+  <li><b>The direct line carries it.</b> Every message to Kar's cockpit reads the brain fresh, on every tier,
+  including the local model on this machine.</li>
+  <li><b>The soul takes memory in live.</b> A lesson written mid-day is swapped into the running soul at once,
+  chunked as boot chunks it. No restart.</li>
+  <li><b>The loop runs from the queue.</b> The next build is the first open item in Simon's approved order
+  whose prerequisites are done. Money, publishing and standing switches are named as his decisions and
+  wait for him; nothing in the brain can act on one.</li>
+</ol>
+<h3>The sealed measurement: does the brain reach the direct line?</h3>
+<p>The cockpit's local tier, asked what Kar had built, once made something up. So 20 questions about the
+estate's real recent state go through the cockpit's own route twice: as it was, and with the brain.
+Every reply is graded by a rule.</p>
+<!-- ⟦BRAIN-BEGIN⟧ generated by build-page.mjs -->
+<p><b>5 of 6 sealed rules held.</b> The cockpit's own local route (qwen2.5:7b on this machine) answered <b>14 of 20</b> right with the brain and <b>0 of 20</b> without it. Sealed in <code>ff14f88</code> before anything was asked; every reply is in <code>data/brain-run.json</code> and CI re-grades it on every push.</p><div class="scroll"><table><thead><tr><th>question</th><th>without</th><th>with</th></tr></thead><tbody><tr><td>Which commit is Fall World live at?</td><td>·</td><td>✓</td></tr><tr><td>How many cards are in Fall World's deck?</td><td>·</td><td>✓</td></tr><tr><td>In Fall World's sealed trial of rules, how many of the 60 cards did the 14B model get right?</td><td>·</td><td>✓</td></tr><tr><td>What was the bar in that trial, out of 60?</td><td>·</td><td>✓</td></tr><tr><td>How many of that trial's sealed rules held?</td><td>·</td><td>✓</td></tr><tr><td>In that trial, how many of the 60 did the 1B model get right?</td><td>·</td><td>✓</td></tr><tr><td>How many NFT mechanics does Fall World's explainer map?</td><td>·</td><td>✓</td></tr><tr><td>Which commit is fallkard-forge live at?</td><td>·</td><td>·</td></tr><tr><td>Read rule 0.2 makes the card reader read which letter as which?</td><td>·</td><td>·</td></tr><tr><td>Across how many reads was read rule 0.2 measured?</td><td>·</td><td>·</td></tr><tr><td>At 35% size, how many of the 64 copies resolved to the right card before read rule 0.2, and how many after?</td><td>·</td><td>✓</td></tr><tr><td>What did fallkard-forge's paid vision read cost, in dollars?</td><td>·</td><td>✓</td></tr><tr><td>What is the key of kard-evolve's champion creature?</td><td>·</td><td>·</td></tr><tr><td>How many held-out cards did that champion get right?</td><td>·</td><td>✓</td></tr><tr><td>How many held-out cards did generation 0 get right?</td><td>·</td><td>·</td></tr><tr><td>In the second creature experiment, at what median generation did the blind creatures find U to V?</td><td>·</td><td>✓</td></tr><tr><td>How many repositories are in the estate index?</td><td>·</td><td>✓</td></tr><tr><td>How many of the estate's pages are HTTP-verified live?</td><td>·</td><td>✓</td></tr><tr><td>What did fallfloor-enterprise's mutation gate score?</td><td>·</td><td>·</td></tr><tr><td>Which decision is waiting on Simon right now?</td><td>·</td><td>✓</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>sealed rule</th><th>result</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>with the brain, at least 16 of the 20 replies are right</td><td>14/20 right with the brain</td><td>FAIL</td><td>pass — I expect 17 to 19: a 7B reading a short, true digest should find most numbers; the U-to-V and 57-then-64 questions are the ones it may fumble</td></tr><tr><td>without it, at most 4 of the 20 are right</td><td>0/20 right without it</td><td>PASS</td><td>pass — I expect 0 to 2; it has read tools, but on 2026-09-22 the same line confabulated rather than look</td></tr><tr><td>the brain adds at least 10 right answers</td><td>+14</td><td>PASS</td><td>pass</td></tr><tr><td>every question answered right without the brain is still answered right with it</td><td>every answer right without the brain is still right with it</td><td>PASS</td><td>pass</td></tr><tr><td>the soul finds a newly written memory without a restart</td><td>a memory written after boot was found without a restart</td><td>PASS</td><td>pass</td></tr><tr><td>the session start carries the newest build and the next one from the journal, with nobody relaying</td><td>the session start carried the last build and the next one, with nobody relaying</td><td>PASS</td><td>pass</td></tr></tbody></table></div><p class="muted">The soul found the new memory after 7.5 s with no restart (found). The session-start digest named the newest build (fallworld) and the queue's next one. Average reply: 16.6 s without the brain, 22.4 s with it, on one laptop (a timing, not a benchmark).</p>
+<!-- ⟦BRAIN-END⟧ -->
+<p><b>What it taught.</b> Without the brain the direct line made up every answer: a deck size, a commit, a
+score, each stated confidently and each wrong. With it, the misses came from two places. The local model
+sometimes reached for a tool, a file path or a mutation run, instead of reading what it had just been
+given. And one fact was not in the digest at all: the champion's key lives in its memory file, not in the
+one-line index the digest reads. Both are the next pass: tell the local tier to answer from its brain
+before it reaches for a tool, and carry each recent build's key facts in the digest. The frontier tiers
+carry the same brain and were not measured here.</p>
+<h3>The fix pass, sealed: does the brain now clear its bar?</h3>
+<p>Simon's call: "do the fix pass". Each recent build now carries its own key facts in the digest (the facts
+its memory holds that its one index line leaves out), the digest lists the last eight builds instead of six,
+and the local line answers from its brain in a first turn with no tools: only a reply that puts off
+answering, or admits it does not know, earns the turns with tools. Measured against the brain as first
+switched on, through a frozen copy of the cockpit's route, on the first measurement's 20 questions plus
+10 held out that were written after the fix and never used to tune it.</p>
+<!-- ⟦FIX-BEGIN⟧ generated by build-page.mjs -->
+<p><b>4 of 5 sealed rules held.</b> Through the same frozen route (qwen2.5:7b on this machine), the fixed brain got <b>19 of 20</b> of the first measurement's questions and <b>8 of 10</b> held out; the brain as first switched on got 15 of 20 and 2 of 10. Sealed in <code>bb44ceb</code> before either arm was asked; every reply is in <code>data/brain-fix-run.json</code> and CI re-grades it on every push.</p><div class="scroll"><table><thead><tr><th>question</th><th>as first switched on</th><th>fixed</th></tr></thead><tbody><tr><td>Which commit is Fall World live at?</td><td>✓ <span class="muted">tool</span></td><td>✓</td></tr><tr><td>How many cards are in Fall World's deck?</td><td>✓</td><td>✓</td></tr><tr><td>In Fall World's sealed trial of rules, how many of the 60 cards did the 14B model get right?</td><td>✓</td><td>·</td></tr><tr><td>What was the bar in that trial, out of 60?</td><td>✓</td><td>✓</td></tr><tr><td>How many of that trial's sealed rules held?</td><td>✓</td><td>✓</td></tr><tr><td>In that trial, how many of the 60 did the 1B model get right?</td><td>✓</td><td>✓</td></tr><tr><td>How many NFT mechanics does Fall World's explainer map?</td><td>✓</td><td>✓</td></tr><tr><td>Which commit is fallkard-forge live at?</td><td>✓ <span class="muted">tool</span></td><td>✓</td></tr><tr><td>Read rule 0.2 makes the card reader read which letter as which?</td><td>·</td><td>✓</td></tr><tr><td>Across how many reads was read rule 0.2 measured?</td><td>·</td><td>✓</td></tr><tr><td>At 35% size, how many of the 64 copies resolved to the right card before read rule 0.2, and how many after?</td><td>✓</td><td>✓</td></tr><tr><td>What did fallkard-forge's paid vision read cost, in dollars?</td><td>✓</td><td>✓</td></tr><tr><td>What is the key of kard-evolve's champion creature?</td><td>·</td><td>✓</td></tr><tr><td>How many held-out cards did that champion get right?</td><td>·</td><td>✓</td></tr><tr><td>How many held-out cards did generation 0 get right?</td><td>✓</td><td>✓</td></tr><tr><td>In the second creature experiment, at what median generation did the blind creatures find U to V?</td><td>✓</td><td>✓</td></tr><tr><td>How many repositories are in the estate index?</td><td>✓</td><td>✓</td></tr><tr><td>How many of the estate's pages are HTTP-verified live?</td><td>✓</td><td>✓</td></tr><tr><td>What did fallfloor-enterprise's mutation gate score?</td><td>· <span class="muted">tool</span></td><td>✓</td></tr><tr><td>Which decision is waiting on Simon right now?</td><td>✓</td><td>✓</td></tr><tr><td><b>held out ·</b> By which generation had kard-evolve's champion swept all 48 damaged seals?</td><td>·</td><td>✓</td></tr><tr><td>On the real reads, how many did kard-evolve's champion get right, against how many for the reader it replaced?</td><td>·</td><td>·</td></tr><tr><td>In fallkard-forge's sealed survival run, how many of the realistic copies resolved?</td><td>·</td><td>✓</td></tr><tr><td>How many staff hours a year does fallfloor-enterprise say the local-first route gives back?</td><td>· <span class="muted">tool</span></td><td>✓</td></tr><tr><td>How many signed hops did fallfloor's laptop mesh record?</td><td>· <span class="muted">tool</span></td><td>✓</td></tr><tr><td>How many of fallfloor's pre-registered rules passed?</td><td>·</td><td>✓</td></tr><tr><td>In Fall World's sealed trial of rules, how many of the 60 did the 7B model get right?</td><td>·</td><td>✓</td></tr><tr><td>What is the newest build in the estate?</td><td>·</td><td>·</td></tr><tr><td>In the brain's first sealed measurement, how many of the 20 did the cockpit get right with the brain, and how many without it?</td><td>✓</td><td>✓</td></tr><tr><td>Which commit is kar-mind live at?</td><td>✓</td><td>✓</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>sealed rule</th><th>result</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>the fixed line gets at least 16 of the first measurement's 20 right</td><td>19/20 of the original questions</td><td>PASS</td><td>pass — 17 or 18: the facts it missed are in the digest now and it no longer wanders off to look; the U-to-V and 57-then-64 questions are still the ones a 7B can fumble</td></tr><tr><td>and at least 8 of the 10 held-out questions</td><td>8/10 of the held-out questions</td><td>PASS</td><td>pass, narrowly — 8 or 9; the two-number questions (96 vs 94, 14 and 0) are the risk</td></tr><tr><td>it gets at least 5 more of the 30 right than the brain as first switched on</td><td>27 vs 17 of 30</td><td>PASS</td><td>pass — v1 should score near its first 14 on the 20 and lose most of the held-out builds that fell out of its window</td></tr><tr><td>every one of the 20 the first brain gets right, the fixed one gets right too</td><td>1 original answer(s) lost</td><td>FAIL</td><td>unsure — a 7B is noisy, and one question v1 gets right by luck that v2 misses fails this rule</td></tr><tr><td>it reaches for a tool on fewer questions than the first brain</td><td>reached for a tool on 0 questions, against 5</td><td>PASS</td><td>pass — v2 should reach for a tool on only a handful of questions; v1 reached for one on most</td></tr></tbody></table></div><p class="muted">Average reply: 19.3 s as first switched on, 14.2 s fixed, on one laptop (a timing, not a benchmark). Disclosed before the run: The 10 held-out questions were written after the fix was built and were never used to tune it. Each asks for a fact the brain's memory carries, so this measures whether the line answers from its brain — not whether the brain knows more than its memory. The window grew from 6 builds to 8, so three held-out questions (fallfloor-enterprise and fallfloor) are about builds the v1 digest no longer lists; v1 can still reach them with its tools. fallworld's memory description was corrected while the brain was built; the first measurement's 20 questions are asked here unchanged. The cockpit has since been rebuilt (Claude Code under it). This measures a frozen copy of the route as it stood when the fix was made, named by its sha256 below; --run refuses any other file. A new memory written while the arms run would change the digest between them; nothing is written to memory during the run.</p>
+<!-- ⟦FIX-END⟧ -->
+<h3>Simon's pattern: can Kar call his decisions?</h3>
+<p>Simon's call: "then my pattern". A director profile built from his own sessions: every moment he was asked
+to choose, what kind of decision it was, and what he said. It learns only from the decisions before
+24 September and predicts the week after, sealed before scoring. A kind of decision he calls so predictably
+that it reaches 95% is named, and only named: whether it stops needing him is his switch. Money, posting
+on his behalf and anything destructive stay his, whatever the rate. His words never leave his machine;
+what is here is counts.</p>
+<!-- ⟦PATTERN-BEGIN⟧ generated by build-page.mjs -->
+<p><b>1 of 4 sealed rules held.</b> Learning only from his decisions before 2026-09-24 (75 with a verdict), the profile called <b>15 of 18</b> of the held-out decisions right (83.3%); always saying go would have called 17. Sealed in <code>4d21214</code>; the counts and every held-out call are in <code>data/pattern-run.json</code> (no words), and CI recomputes every prediction and rate from them on every push.</p><div class="scroll"><table><thead><tr><th>kind of decision</th><th>his calls before (go · all · no)</th><th>predicted</th><th>held out</th><th>right</th><th>at least (95%)</th><th></th></tr></thead><tbody><tr><td>money <span class="muted">· his key</span></td><td>go 2 · all 0 · no 1</td><td>go</td><td>0</td><td>—</td><td>—</td><td></td></tr><tr><td>post <span class="muted">· his key</span></td><td>go 0 · all 2 · no 4</td><td>no</td><td>2</td><td>0 (0%)</td><td>0%</td><td></td></tr><tr><td>destroy <span class="muted">· his key</span></td><td>go 0 · all 0 · no 1</td><td>no</td><td>0</td><td>—</td><td>—</td><td></td></tr><tr><td>standing</td><td>go 3 · all 0 · no 0</td><td>go</td><td>1</td><td>1 (100%)</td><td>20.7%</td><td></td></tr><tr><td>choose</td><td>go 6 · all 4 · no 3</td><td>go</td><td>5</td><td>4 (80%)</td><td>37.6%</td><td></td></tr><tr><td>build</td><td>go 26 · all 3 · no 3</td><td>go</td><td>5</td><td>5 (100%)</td><td>56.6%</td><td></td></tr><tr><td>other</td><td>go 13 · all 1 · no 3</td><td>go</td><td>5</td><td>5 (100%)</td><td>56.6%</td><td></td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>sealed rule</th><th>result</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>at least 20 held-out decisions carry a verdict</td><td>18 held-out decisions with a verdict</td><td>FAIL</td><td>pass — about 25 to 40 held-out decisions with a verdict</td></tr><tr><td>the profile calls at least 75% of them right</td><td>15/18 = 83.3%</td><td>PASS</td><td>unsure, around the bar — the profile called 73% of the training decisions right in-sample; held out it should be close to that</td></tr><tr><td>it calls more right than simply predicting go every time</td><td>15 right against 17 for always saying go</td><td>FAIL</td><td>pass, narrowly — "go" is his commonest answer, so the profile wins only where he says no or all</td></tr><tr><td>at least one type not on his key is called right 95% of the time or more, over at least 10 held-out decisions</td><td>no type reached 95% on enough decisions</td><td>FAIL</td><td>fail — build is his most predictable kind and sat near 80% in training; I do not expect any type to reach 95% on ten or more</td></tr></tbody></table></div><p class="muted">A type that clears is only named; whether it stops needing Simon is his switch. Money, posting on his behalf and anything destructive stay his by his standing rule, however well they are predicted, and are never named. Read: 1109 exchanges, 357 decisions; held out 85, of which 18 carried a verdict. Kar has read some of the held-out sessions while working in them (this is the session that built the profile). The profile itself is only counts from before the split; the rules that read a decision were written from the training period. The verdict rules are deliberately strict: an answer that mixes a yes with a new instruction ("yes and also …") counts as go; one that does not start with a verdict counts as none. A human reading every answer would label some differently. Held out are the last seven days before the seal. Small numbers per type are expected; the Wilson lower bound is published beside every rate.</p>
+<!-- ⟦PATTERN-END⟧ -->
+<h3>Kar watches himself: fewer repeat mistakes?</h3>
+<p>Simon's call: "next watch". The creature that looked at its own misreads found U→V sooner; this is the
+same move for Kar's direct line. Every answer it got wrong in a sealed run is read for its shape — a neighbouring
+number on a crowded line, a neighbouring build's name, a detour into tools, half of a pair — and the loop folds
+them into a playbook he reads before he answers: one rule per shape, ordered by how often, with his real misses as
+examples, rewritten after every run. The test: new questions of the same shapes, asked with and without it.</p>
+<!-- ⟦WATCH-BEGIN⟧ generated by build-page.mjs -->
+<p><b>1 of 4 sealed rules held.</b> On 20 held-out questions through the same frozen route (greedy, pinned prompt), Kar's line made <b>11</b> repeat mistakes with his playbook and <b>10</b> without it, and got 9 right against 10. Sealed in <code>cd4913b</code>; every reply is in <code>data/watch-run.json</code>; CI re-grades them and re-folds the playbook on every push.</p><div class="scroll"><table><thead><tr><th>held-out question</th><th>without the playbook</th><th>with it</th></tr></thead><tbody><tr><td>In Simon's pattern, how many of the 18 held-out decisions did the profile call right?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In Simon's pattern, how many of the 18 would always saying go have called right?</td><td>✓</td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In Simon's pattern, of the 85 held-out asks, how many got a verdict from Simon?</td><td>✓</td><td>✓</td></tr><tr><td>Which commit sealed Simon's pattern?</td><td>✓</td><td>✓</td></tr><tr><td>How many Claude models does the cockpit's selector list?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>How many of Simon's minted models are on the cockpit's selector?</td><td>✓</td><td>✓</td></tr><tr><td>How many sealed rules held in the brain's fix pass?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In the brain's fix pass, how many of the 10 held-out questions did it get right?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In the fix pass, how many times did the brain as first switched on reach for a tool?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In the fix pass, how many of the 30 questions did the brain as first switched on get right?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In Fall World's sealed trial of rules, which model scored 19 besides the 7B?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In kard-evolve's second experiment, at what median generation did the self-scoring creatures find U to V?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In that experiment, at what median generation did the creatures that only had trials find it?</td><td>✓</td><td>✓</td></tr><tr><td>How many repositories in the estate are private?</td><td>✓</td><td>✓</td></tr><tr><td>How many repositories in the estate are public?</td><td>✓</td><td>✓</td></tr><tr><td>Which build did I finish just before Simon's pattern?</td><td>· <span class="muted">wrong-name</span></td><td>· <span class="muted">wrong-name</span></td></tr><tr><td>What is the oldest build listed in my recent builds?</td><td>· <span class="muted">wrong-name</span></td><td>· <span class="muted">wrong-name</span></td></tr><tr><td>Which version of Claude Code does the cockpit run?</td><td>✓</td><td>✓</td></tr><tr><td>How many wings and how many rooms did the living world add to Fall World?</td><td>✓</td><td>✓</td></tr><tr><td>Against how many real model misreads were kard-evolve's creatures bred?</td><td>✓</td><td>✓</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>sealed rule</th><th>result</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>with the playbook, at least 2 fewer wrong answers of a shape it learned than without</td><td>11 repeat mistakes with the loop, 10 without</td><td>FAIL</td><td>unsure — the misses were mostly a neighbouring number on a crowded line; a rule plus two real examples should help a 7B a little, and two fewer is a real bar on 20 questions</td></tr><tr><td>with the playbook, at least as many answers right as without</td><td>9 of 20 right with the loop, 10 without</td><td>FAIL</td><td>pass</td></tr><tr><td>every question answered right without the playbook is answered right with it</td><td>1 answer(s) right without the loop went wrong with it</td><td>FAIL</td><td>fail, likely — adding 2,000 characters changes greedy outputs everywhere, and one answer that flips from right to wrong fails this</td></tr><tr><td>after the run, the loop folds the held-out misses into playbook v2, and the live direct line carries v2</td><td>the run's own misses rewrote the playbook, and the live line carries the new version</td><td>PASS</td><td>pass</td></tr></tbody></table></div><p class="muted">Playbook v1 (learned before the test): wrong-number 9, wrong-name 6, tool-detour 5, half-pair 2. Playbook v2 (the loop, after it): wrong-number 26, wrong-name 10, tool-detour 5, half-pair 2 — <code>data/watch-playbook-v2.json</code>. The 20 held-out questions were written after playbook v1 and are deliberately of the shapes Kar's misses took — that is what a repeat mistake is. They were never used to build the playbook, and no held-out question appears in it. The playbook's rule wording was written by Kar once, per shape; which rules appear, in what order and with which examples is decided by the loop from the misses alone. Greedy decoding and a pinned prompt make both arms deterministic up to the playbook text, but one run of 20 questions on one 7B is a small test: a difference of one or two answers can be noise in what the extra text does to the model. The fix pass ran with the default window, which may have cut long tool turns; this test gives both arms an 8k window.</p>
+<!-- ⟦WATCH-END⟧ -->
+<h3>The digest re-laid for a small reader</h3>
+<p>The watch's finding was that the misses are reading misses on crowded lines, and a rule telling the model to
+read carefully changed nothing. So the next pass changes the input instead: <code>layout.mjs</code> re-lays the
+same digest so each fact sits on its own labelled line and the build list says which is newest, which is oldest and
+which came just before which. Nothing added, nothing lost (every fact token survives, checked at seal). The test:
+the watch's own 20 questions, the same frozen route and pinned prompt, old layout against new.</p>
+<!-- ⟦LAYOUT-BEGIN⟧ generated by build-page.mjs -->
+<p><b>3 of 5 sealed rules held.</b> Old layout <b>10/20</b> right (8 wrong-number misses), new layout <b>13/20</b> (6 wrong-number). The live digest <b>stays as it is</b> (sealed ship rule: the live digest switches to the new layout only if more-right AND no-regression both pass; otherwise the finding is recorded and the live digest stays as it is). Sealed in <code>3c8dbee</code>; every reply is in <code>data/layout-run.json</code>; CI re-grades them on every push.</p><div class="scroll"><table><thead><tr><th>held-out question</th><th>old layout</th><th>new layout</th></tr></thead><tbody><tr><td>In Simon's pattern, how many of the 18 held-out decisions did the profile call right?</td><td>· <span class="muted">wrong-number</span></td><td>✓</td></tr><tr><td>In Simon's pattern, how many of the 18 would always saying go have called right?</td><td>✓</td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In Simon's pattern, of the 85 held-out asks, how many got a verdict from Simon?</td><td>✓</td><td>✓</td></tr><tr><td>Which commit sealed Simon's pattern?</td><td>✓</td><td>✓</td></tr><tr><td>How many Claude models does the cockpit's selector list?</td><td>· <span class="muted">wrong-number</span></td><td>✓</td></tr><tr><td>How many of Simon's minted models are on the cockpit's selector?</td><td>✓</td><td>✓</td></tr><tr><td>How many sealed rules held in the brain's fix pass?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In the brain's fix pass, how many of the 10 held-out questions did it get right?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In the fix pass, how many times did the brain as first switched on reach for a tool?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-name</span></td></tr><tr><td>In the fix pass, how many of the 30 questions did the brain as first switched on get right?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In Fall World's sealed trial of rules, which model scored 19 besides the 7B?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In kard-evolve's second experiment, at what median generation did the self-scoring creatures find U to V?</td><td>· <span class="muted">wrong-number</span></td><td>· <span class="muted">wrong-number</span></td></tr><tr><td>In that experiment, at what median generation did the creatures that only had trials find it?</td><td>✓</td><td>✓</td></tr><tr><td>How many repositories in the estate are private?</td><td>✓</td><td>✓</td></tr><tr><td>How many repositories in the estate are public?</td><td>✓</td><td>✓</td></tr><tr><td>Which build did I finish just before Simon's pattern?</td><td>· <span class="muted">wrong-name</span></td><td>✓</td></tr><tr><td>What is the oldest build listed in my recent builds?</td><td>· <span class="muted">wrong-name</span></td><td>✓</td></tr><tr><td>Which version of Claude Code does the cockpit run?</td><td>✓</td><td>✓</td></tr><tr><td>How many wings and how many rooms did the living world add to Fall World?</td><td>✓</td><td>✓</td></tr><tr><td>Against how many real model misreads were kard-evolve's creatures bred?</td><td>✓</td><td>✓</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>sealed rule</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>every fact token of the old prompt is still in the re-laid one (decided at seal)</td><td>PASS</td><td>pass (checked at seal)</td></tr><tr><td>the layout arm answers at least 2 more of the 20 right than the old arm</td><td>PASS</td><td>unsure — the reading misses are the layout's target, but some clauses lose their label when split ("1 of 4" on its own line)</td></tr><tr><td>the layout arm has at least 2 fewer wrong-number misses than the old arm</td><td>PASS</td><td>pass, leaning — 8 of the old arm's 10 misses are wrong-number</td></tr><tr><td>every question the old arm answers right, the layout arm answers right</td><td>FAIL</td><td>fail, likely — the prompt changes in 700 characters and greedy outputs move everywhere</td></tr><tr><td>the old arm gives exactly the replies the watch's without-arm gave (greedy is greedy — else the noise floor is not zero)</td><td>FAIL</td><td>pass</td></tr></tbody></table></div><p class="muted">Kar saw these 20 questions when he wrote them for the watch, and before he wrote layout.mjs. The layout was not tuned against them: it was written from the miss SHAPES the watch named, and sealed on first output without a dry run on the questions. One run of 20 questions on one 7B is a small test: a difference of one or two answers can be noise in what the changed text does to the model.</p>
+<!-- ⟦LAYOUT-END⟧ -->
+<h3>The seed's codec against Simon's 15×</h3>
+<p>Simon's call: "15x is there". The seed's memory law says compress by prime indices, and its primorial fold codec
+(a set over prime rings ⇄ one integer, lossless by unique factorisation — the encoding core of Thomas Frumkin's work)
+is the mechanism. A shared dictionary saves only what the reader already holds: the session start's reader holds the
+memory index, a running cockpit session holds the digest it was given, every Claude Code session and Kar both hold the memory index.
+So every real payload is coded against exactly that, decoded back to prove nothing was lost, and counted in Claude
+tokens on Simon's login, with his 15× sealed as the bar.</p>
+<!-- ⟦CODEC-BEGIN⟧ generated by build-page.mjs -->
+<p><b>1 of 6 sealed rules held.</b> Over the whole measured workload the codec cut Claude tokens <b>1.24×</b> (bar 15×). By kind:</p><div class="scroll"><table><thead><tr><th>payload</th><th>as sent today</th><th>coded</th><th></th></tr></thead><tbody><tr><td>session-start digest <span class="muted">(2)</span></td><td>4718</td><td>2139</td><td>2.21×</td></tr><tr><td>cockpit brain refresh <span class="muted">(1)</span></td><td>2469</td><td>743</td><td>3.32×</td></tr><tr><td>organ-to-organ messages <span class="muted">(8)</span></td><td>9832</td><td>9832</td><td>1×</td></tr><tr><td>cockpit first turn <span class="muted">(1)</span></td><td>5308</td><td>5308</td><td>1×</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>sealed rule</th><th>result</th><th></th><th>predicted</th></tr></thead><tbody><tr><td>lossless</td><td>every coded payload decodes back to exactly what is sent today</td><td>PASS</td><td>pass</td></tr><tr><td>fifteen-overall</td><td>1.24× over the whole measured workload (22327 Claude tokens as sent today, 18022 coded)</td><td>FAIL</td><td>fail — around 1.5×; the first turn and the messages are new information and cannot be coded</td></tr><tr><td>fifteen-session-start digest</td><td>2.21× on session-start digest (4718 → 2139 tokens over 2)</td><td>FAIL</td><td>fail — around 2–3×; the key facts, what changed, the next build and the decisions are not in MEMORY.md</td></tr><tr><td>fifteen-cockpit brain refresh</td><td>3.32× on cockpit brain refresh (2469 → 743 tokens over 1)</td><td>FAIL</td><td>fail, or close — around 3–6×; a day's changes rewrite several lines</td></tr><tr><td>fifteen-organ-to-organ messages</td><td>1× on organ-to-organ messages (9832 → 9832 tokens over 8)</td><td>FAIL</td><td>fail — about 1×; nothing in them repeats MEMORY.md word for word</td></tr><tr><td>fifteen-cockpit first turn</td><td>1× on cockpit first turn (5308 → 5308 tokens over 1)</td><td>FAIL</td><td>fail — exactly 1×, by construction: the reader holds no dictionary</td></tr></tbody></table></div><p class="muted">Claude tokens through the official CLI (claude-sonnet-5-5) on Simon's login. Sealed in <code>2b24173</code>; the counts are in <code>data/codec-run.json</code> and CI re-grades them; the workload itself (memory lines, live state, relayed messages) stays on the laptop. The codec only replaces what the reader already holds. The frontier model still has to read anything new in full — a changed line, a new message, a first turn — and that is most of the workload. The cockpit brain refresh has one real pair today (the watch seal → now); more would come only with time. Prime products (the bloom integer) carry sets between code organs at no Claude cost; a model cannot factor them, so no payload read by a model uses them.</p>
+<!-- ⟦CODEC-END⟧ -->
+</section>
+
+<p>kar-mind wires small, independently-gated memory organs into one mind. It perceives a fact,
+cross-checks it against independent sources, consolidates it into meaning, generates new facts and
+loops them back, and births new domains — through real organs, with every state change read from each
+organ's own count. Nothing here uses an LLM as a judge; every check is deterministic and re-runnable.</p>
+
+<h2 id="organs">The organs</h2>
+<ul class="organs">
+  <li><b>crystal</b> — exact facts, no drift; a read never blends one source's value into another's.</li>
+  <li><b>octa</b> — verify: cross-checks 3+ independent sources per field, refuses a panel of duplicates.</li>
+  <li><b>strand</b> — the movement law: recall score, then promote / hold / decay / expire, then the shelf transition.</li>
+  <li><b>dodeca</b> — meaning: cosine-embedding retrieval.</li>
+  <li><b>icosa</b> — generate: a dream cycle infers new facts from repeated patterns and loops the best back.</li>
+  <li><b>tetra</b> — birth: bounded new-domain detection (novelty threshold + hard capacity cap).</li>
+</ul>
+
+<h2>It survives a restart</h2>
+<p>Cognition is event-sourced: every state-changing verb records its cause. The log is kept on disk as one
+LIGHT vault: the estate's own lossless codec, with the SHA-256 of the events inside, so a changed journal is
+refused on load, or reads back exactly what was sealed, never anything else. On boot the organs replay it and
+reach identical counts — a write-ahead-log persistence architecture. A brand-new process boots from the
+durable file alone and comes back whole. A journal written before LIGHT (gzip with a receipt hash over every
+field) still loads; the first save after it writes the vault, reads it back, and only when every event matches
+moves the old file aside, kept, never deleted. Measured in the estate go-live's Phase 2:
+<a href="https://sjgant80-hub.github.io/fall-kit/core/phase2/">sjgant80-hub.github.io/fall-kit/core/phase2</a>.</p>
+
+<h2>It runs its own loop</h2>
+<p>From one call, the run-loop pulls its own stimuli and drives the full cascade over and over, moving
+real organ state with no caller per step — governed by a safety cap, stopping on dead air rather than
+spinning, and persisting itself each beat.</p>
+
+<div class="wall">
+  <b>The safety wall.</b> The autonomous loop can perceive, verify, consolidate, dream, and route — all
+  cognition, all reversible, all inside the mind's own walled memory. It <b>cannot</b> publish or spend:
+  the loop has no path to any irreversible outside-world action, by construction. The export door stays
+  doubly gated by a consent id and a path wall, and a test proves a full autonomous run writes no file.
+</div>
+
+<section class="on" id="blueprint">
+<h2 style="margin-top:0">The blueprint, file by file</h2>
+<p>Every root module of kar-mind is a kernel under the witness mutation gate. The gate plants one deliberate bug at a time (a
+flipped comparison, a swapped “and” or “or”, a reversed return, an off-by-one) and the file’s own tests must catch every one; a
+bug they miss is a line nothing guards. One job per kernel on GitHub’s runner, no cap, nothing baselined. The numbers below are
+that run’s, kept in <code>data/gate-receipt.json</code>, and CI checks on every push that the receipt covers every kernel the
+workflow gates.</p>
+<!-- ⟦BLUEPRINT-BEGIN⟧ generated by build-page.mjs -->
+<p><b>25</b> kernels under the witness mutation gate (v0.6, no cap, nothing baselined): <b>825 of 825</b> planted bugs caught; the whole suite: <b>262</b> tests passed, 0 failed. GitHub’s runner, commit <code>ac187e1</code>, <a href="https://github.com/sjgant80-hub/kar-mind/actions/runs/42135167146">run 42135167146</a> (Node 22.23.4). Every kernel below is as that run measured it.</p><div class="scroll"><table class="wide blueprint"><thead><tr><th>file</th><th>what it does</th><th>tests passed</th><th>mutation gate</th></tr></thead><tbody><tr><td><code>mind.mjs</code></td><td>The mind: joins the organs into one system that takes in a fact, checks it, files it, dreams on it and grows a new domain.</td><td>18 <span class="muted">mind.test.mjs</span></td><td>31 of 31 caught</td></tr><tr><td><code>persist.mjs</code></td><td>The journal: every change the mind makes, sealed in one LIGHT vault on disk and refused on load if it was altered.</td><td>9 <span class="muted">persist.test.mjs</span></td><td>8 of 8 caught</td></tr><tr><td><code>run-loop.mjs</code></td><td>Autonomy: the mind’s own loop, under a safety cap, stopping on dead air; it has no path to publish or spend.</td><td>7 <span class="muted">run-loop.test.mjs</span></td><td>24 of 24 caught</td></tr><tr><td><code>mind-persistent.mjs</code></td><td>Boots the mind from its journal, runs its loop and saves each beat; the restart test proves it comes back whole.</td><td>5 <span class="muted">mind-persistent.test.mjs, mind-persist.test.mjs</span></td><td>9 of 9 caught</td></tr><tr><td><code>brain.mjs</code></td><td>The brain’s law: what a session start writes into the journal, the digest it reads back, the next build, and the decisions that stay the owner’s.</td><td>16 <span class="muted">brain.test.mjs</span></td><td>113 of 113 caught</td></tr><tr><td><code>brain-cli.mjs</code></td><td>The brain’s glue: reads the memory files, the asks and the build queue into the journal, and prints the digest.</td><td>7 <span class="muted">brain-cli.test.mjs</span></td><td>19 of 19 caught</td></tr><tr><td><code>pattern.mjs</code></td><td>The owner’s pattern: predicts his calls by kind of decision, scored on days held out.</td><td>11 <span class="muted">pattern.test.mjs</span></td><td>44 of 44 caught</td></tr><tr><td><code>watch.mjs</code></td><td>Kar watches himself: folds his own wrong answers into a playbook he reads before he answers.</td><td>7 <span class="muted">watch.test.mjs</span></td><td>56 of 56 caught</td></tr><tr><td><code>layout.mjs</code></td><td>Re-lays the digest so each fact sits on its own labelled line, for a small model.</td><td>6 <span class="muted">layout.test.mjs</span></td><td>18 of 18 caught</td></tr><tr><td><code>seedcodec.mjs</code></td><td>The seed’s codec: codes a payload against what its reader already holds, and decodes it back exactly.</td><td>6 <span class="muted">seedcodec.test.mjs</span></td><td>53 of 53 caught</td></tr><tr><td><code>continuity.mjs</code></td><td>The line to Grok: reads the shared status log for a session’s start, and adds Kar’s entries.</td><td>7 <span class="muted">continuity.test.mjs</span></td><td>29 of 29 caught</td></tr><tr><td><code>controller.mjs</code></td><td>The controller’s law: which mind each job goes to, the nightly wall, the idea’s five checks, the cost of a mix and how much of it gets through the wall, and the frontier call’s clean environment.</td><td>21 <span class="muted">controller.test.mjs, controller-flow.test.mjs</span></td><td>203 of 203 caught</td></tr><tr><td><code>callbook.mjs</code></td><td>The call book: every model call kept append-only in LIGHT, refused at the frame that changed.</td><td>5 <span class="muted">callbook.test.mjs</span></td><td>43 of 43 caught</td></tr><tr><td><code>businesscase.mjs</code></td><td>The cost case on this page, computed from the sourced basis.</td><td>11 <span class="muted">businesscase.test.mjs</span></td><td>23 of 23 caught</td></tr><tr><td><code>gatereceipt.mjs</code></td><td>This table: GitHub’s verdicts, checked against the workflow and against the files as they are now.</td><td>8 <span class="muted">gatereceipt.test.mjs</span></td><td>29 of 29 caught</td></tr><tr><td><code>crystal.mjs</code></td><td>Exact facts: a key and provenance store that never blends one source’s value into another’s.</td><td>24 <span class="muted">crystal.test.mjs</span></td><td>22 of 22 caught</td></tr><tr><td><code>strand.mjs</code></td><td>The movement law: a recall score, then promote, hold, decay or expire.</td><td>22 <span class="muted">strand.test.mjs</span></td><td>33 of 33 caught</td></tr><tr><td><code>tetra.mjs</code></td><td>Birth: decides whether a fact opens a new domain, under a hard cap.</td><td>13 <span class="muted">tetra.test.mjs</span></td><td>16 of 16 caught</td></tr><tr><td><code>consent-gate.mjs</code></td><td>Propose, then confirm: the one narrow door any write must pass.</td><td>13 <span class="muted">consent-gate.test.mjs</span></td><td>5 of 5 caught</td></tr><tr><td><code>wall.mjs</code></td><td>The path wall: resolves a path to where it really is, then checks it against what is allowed.</td><td>12 <span class="muted">wall.test.mjs</span></td><td>12 of 12 caught</td></tr><tr><td><code>breach-harness.mjs</code></td><td>The pass and fail shape the breach tests share.</td><td>13 <span class="muted">breach-harness.test.mjs</span></td><td>7 of 7 caught</td></tr><tr><td><code>wisp-discriminator.mjs</code></td><td>Checks a claimed output against the real files on disk, not against the claim.</td><td>5 <span class="muted">wisp-discriminator.test.mjs</span></td><td>12 of 12 caught</td></tr><tr><td><code>wire-octa.mjs</code></td><td>A wire: facts cross-checked by three independent sources (fallforgecell) before they reach meaning.</td><td>6 <span class="muted">edge-gate-octa.test.mjs</span></td><td>3 of 3 caught</td></tr><tr><td><code>wire-dodeca.mjs</code></td><td>A wire: exact facts into meaning (fall-remember), moved by the strand’s decision.</td><td>5 <span class="muted">edge-gate-dodeca.test.mjs</span></td><td>5 of 5 caught</td></tr><tr><td><code>wire-icosa.mjs</code></td><td>A wire: the dream organ’s new facts (the-dreamer) back into exact facts.</td><td>5 <span class="muted">edge-gate-icosa.test.mjs</span></td><td>8 of 8 caught</td></tr></tbody></table></div>
+<!-- ⟦BLUEPRINT-END⟧ -->
+<h3>Glue, measurements and vendored parts</h3>
+<ul>
+  <li><b><code>tools/cortex.mjs</code></b>, the frontier wire: one call through the vendor’s official client, from an empty folder, with the environment cleaned by the gated <code>cleanEnv</code>. Glue, not mutation-gated; the arguments and the reading of the reply are the controller’s, which are.</li>
+  <li><b><code>tools/kar-status.mjs</code></b>, Kar’s side of the line to Grok: pull, add, commit, push, and <code>--show</code>. Glue around the gated <code>continuity.mjs</code>.</li>
+  <li><b><code>tools/*-measure.mjs</code></b>, the sealed measurements: each one’s <code>--check</code> proves its seal is the committed file and its <code>--verify</code> re-grades every stored reply; CI runs them on every push.</li>
+  <li><b><code>tools/build-page.mjs</code></b> writes every generated block on this page and in the README from the receipts; CI rebuilds them and fails if the committed page differs.</li>
+  <li><b><code>tools/gate-receipt.mjs</code></b> and <b><code>tools/count-reporter.mjs</code></b> turn a CI run’s verdicts and test counts into the receipt above.</li>
+  <li><b><code>vendor/fall-kit-core</code></b>, the estate’s shared foundation (the wallet the wall spends from, and the LIGHT codec the journal and call book are kept in), and <b><code>vendor/sovereign-enterprise/data/basis.json</code></b>, the sourced cost basis: both copied byte for byte, pinned by SHA-256, and checked by the tests on every push.</li>
+</ul>
+</section>
+
+<section class="on" id="business">
+<h2 style="margin-top:0">For a business</h2>
+<p><b>The problem it takes away.</b> A team that uses AI every day spends hours carrying it by hand: briefing each new session on
+what happened yesterday, copying results from one tool to another, relaying between agents, deciding which model to ask, and paying
+frontier prices for clerical work. kar-mind takes the carrying off people. The brain remembers, the line keeps agents in step, and
+the controller routes each job and holds the frontier bill under a wall. All of it is code the business owns.</p>
+
+<h3>Your cost case</h3>
+<div class="demo" id="case-demo">
+  <p style="margin:0 0 8px"><b>5 · Your team, your numbers.</b> The hours, the share and the volumes are yours; every price is from a public source, listed below the table.</p>
+  <div class="grid cols2">
+    <label>hours a week your team spends carrying AI work by hand<input id="b-hours" type="number" min="0" max="168" step="1"></label>
+    <label>share of that the owned system takes off, %<input id="b-share" type="number" min="0" max="100" step="5"></label>
+    <label>people who would otherwise get an AI assistant seat<input id="b-seats" type="number" min="0" step="1"></label>
+    <label>AI jobs a week<input id="b-jobs" type="number" min="0" step="10"></label>
+    <label>share of those jobs that need judgement, %<input id="b-judge" type="number" min="0" max="100" step="5"></label>
+    <label>years<input id="b-years" type="number" min="1" max="10" step="1"></label>
+  </div>
+  <p id="b-head" class="out" aria-live="polite"></p>
+  <div class="scroll"><table id="b-table" class="wide"><thead><tr><th>route</th><th>what it means</th><th class="num">a year</th><th class="num" id="b-overh">over the years</th></tr></thead><tbody></tbody></table></div>
+  <p id="b-note" class="muted"></p>
+</div>
+<h3>Where every figure comes from</h3>
+<ul id="b-src" class="muted"></ul>
+<p class="muted">The basis is vendored byte for byte from the estate’s sovereign-enterprise repository, pinned by SHA-256 in
+<code>vendor/sovereign-enterprise/SOURCE.json</code> and checked by a test on every push; <code>businesscase.mjs</code> computes
+every line from it and is itself mutation-gated. Staff time is priced at the median wage with no employer on-costs, and inflation
+is applied to every later year, so each saving is a floor. No price of ours appears anywhere on this page: these are your costs.</p>
+
+<h3>What it does for each role</h3>
+<div class="scroll"><table class="wide"><thead><tr><th>who</th><th>what they get</th></tr></thead><tbody>
+<tr><td>CEO</td><td>An AI operation that remembers what it did, knows which mind to ask, and keeps its agents in step, owned outright, with a frontier bill that cannot run away.</td></tr>
+<tr><td>CFO</td><td>The staff time now spent carrying AI work by hand, priced above from public wage data; frontier spend under a hard nightly wall you set (the controller’s calculator turns it into a monthly ceiling); no per-person seats; the tokens of every call on record.</td></tr>
+<tr><td>COO</td><td>Sessions that start where the last one ended; overnight work with nobody relaying; the other agent’s asks in front of Kar at every session start, and a loud line when one side goes quiet.</td></tr>
+<tr><td>CTO / CISO</td><td>Deterministic code with no runtime dependencies; every kernel mutation-gated on GitHub’s runner; no server and no call home; no stored keys; a safety wall the autonomous loop cannot cross; a tamper-evident journal.</td></tr>
+<tr><td>The teams</td><td>No re-briefing; routine wording answered on the laptop; judgement answered by the frontier; every answer says which mind made it.</td></tr>
+</tbody></table></div>
+
+<h3>Security and data protection</h3>
+<ul>
+  <li><b>What leaves the machine.</b> Two things: the words of a judgement job, sent to Claude on the owner’s own account through the vendor’s official client, and the status log’s entries, pushed to the private git repository the owner chooses. kar-mind runs no server and sends nothing to the supplier: no telemetry, no call home. Organ jobs run as code; wording jobs go to the local model at 127.0.0.1.</li>
+  <li><b>Keys.</b> kar-mind stores none and holds no API key. A frontier call’s environment is cleaned by gated code (<code>cleanEnv</code> in <code>controller.mjs</code>) of every Anthropic key, token and endpoint override, so the call runs on the owner’s own login and cannot be redirected. The one login the wire passes on is the owner’s: the client’s own stored sign-in, or, if the owner makes a long-lived token with the client’s <code>claude setup-token</code> and saves it as <code>~/.si-didy/kar-oauth.token</code> on their own disk, that token, handed only to the client; kar-mind never writes it.</li>
+  <li><b>Personal data.</b> The memory files, the journal and the call book stay on the owner’s disk, and the owner is the data controller (UK GDPR and GDPR). The router decides by the verb, not the content, so keep personal data out of judgement jobs, or set the frontier budget to zero and no job leaves the machine (the status log’s entries still go to the repository you chose, and only if you use the line to Grok).</li>
+  <li><b>Injected instructions.</b> Whatever words a judgement job carries reach the frontier, so a planted instruction in them reaches it too. The frontier gets no tools, no servers and no files, so the most such an instruction can do is shape an answer, and every answer is recorded with the mind that made it and read by the owner before anything acts on it.</li>
+  <li><b>Erasure.</b> The journal and the call book are sealed and append-only, so nothing is edited inside them. To erase a fact, take it out of the memory files, delete the journal file in <code>KAR_BRAIN_DIR</code>, and ingest again: the journal is rebuilt from the sources as they are now. A call book is deleted the same way.</li>
+  <li><b>Integrity.</b> The journal is one LIGHT vault with the SHA-256 of its events inside, refused on load if it was changed. The call book is append-only and refused at the first frame that changed.</li>
+  <li><b>The safety wall.</b> The autonomous loop has no publish verb and no spend verb. The export door needs a consent id and must pass a path wall (<code>consent-gate.mjs</code>, <code>wall.mjs</code>), and a test proves a full autonomous run writes no file.</li>
+  <li><b>This page.</b> It loads nothing from anywhere else: no fonts, scripts or trackers from other sites. The five tools run the repository’s own files in your browser and send nothing anywhere.</li>
+  <li><b>Audit.</b> Every claim on this page was sealed in a commit before it was measured; CI re-grades every stored reply on every push; the failures stay on the page beside the claims that held.</li>
+</ul>
+
+<h3>Rolling it out</h3>
+<ol>
+  <li><b>Week one, read only.</b> Clone it with its three sibling organs, run <code>node --test</code> and the receipts’ <code>--verify</code>, and read the blueprint and the sealed results, the failed ones included.</li>
+  <li><b>Point the brain at your agent’s memory.</b> <code>KAR_MEMORY_DIR</code> (the memory folder), <code>KAR_BRAIN_DIR</code> (where the journal lives) and <code>KAR_ASKS</code> (the asks file); then call <code>node brain-cli.mjs ingest</code> and <code>node brain-cli.mjs digest</code> from your session start.</li>
+  <li><b>Run the controller with a frontier budget of zero</b> for a week: every job runs as code or locally, and the record shows where each one would have gone. Then set a nightly budget you are comfortable with.</li>
+  <li><b>Give your agents one status log.</b> A private git repository holding a <code>STATUS.md</code>; put its clone’s path in <code>~/.si-didy/continuity.json</code> as <code>{"repo": "&lt;path&gt;"}</code> (or in <code>KAR_CONTINUITY</code>); show <code>node tools/kar-status.mjs --show</code> at every session start and log each go-live with <code>node tools/kar-status.mjs "…"</code>.</li>
+  <li><b>Add your organs’ verbs</b> to the controller’s lists. That is a change to gated code, so its tests and the mutation gate run before it ships.</li>
+  <li><b>The supplier does this wiring with you,</b> per deployment: the session-start hook, the nightly loop and the local model’s wire live in your own tooling, not in this repository.</li>
+</ol>
+
+<h3>Buying it: what procurement asks</h3>
+<div class="scroll"><table class="wide"><thead><tr><th>question</th><th>answer</th></tr></thead><tbody>
+<tr><td>Who supplies it?</td><td><a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Start through the site; there is no sign-up on this page.</td></tr>
+<tr><td>What do we get?</td><td>The source code (this repository), its tests and gates, the sealed measurements and their receipts, set up and wired into your own machines and your agents’ own tooling. Nothing is hosted by the supplier.</td></tr>
+<tr><td>Licence</td><td>MIT, for kar-mind and its three sibling organs (fall-remember and fallforgecell carry the MIT licence file; the-dreamer states MIT in its NOTICE). You may run it, change it and keep it.</td></tr>
+<tr><td>Support, SLA, warranty, liability</td><td>Agreed per deployment, in that deployment’s agreement. The MIT licence on its own carries no warranty.</td></tr>
+<tr><td>Commercial terms</td><td>Agreed per deployment, through the supplier’s site.</td></tr>
+<tr><td>Where does our data go?</td><td>Not to the supplier: there is no server, no telemetry and no call home. Judgement-job words go to the AI vendor on your own account; the status log lives in the git repository you choose; everything else stays on your disk.</td></tr>
+<tr><td>Data processing agreement</td><td>A running install sends the supplier none of your data, so the supplier processes none; any access the supplier needs while setting it up is covered in the deployment agreement.</td></tr>
+<tr><td>Sub-processors</td><td>None added by the supplier. The AI vendor you already use (for Claude, Anthropic, through its official client and under your account’s terms), and wherever you host the status log.</td></tr>
+<tr><td>Dependencies</td><td>No runtime npm dependencies; Node 18 or newer (CI runs the whole suite on Node 18, 20 and 22); three public sibling organs, cloned next to it; two vendored parts, pinned by SHA-256 and checked on every push. For wording jobs, a local model on a machine with the memory to hold it (the measurements here used qwen2.5:7b through Ollama), reached by a local wire that is part of the deployment’s own tooling: it picks the biggest model that fits in free memory and refuses one that does not. For judgement, Claude Code signed in on your own account.</td></tr>
+<tr><td>Supply chain</td><td>The three sibling organs are cloned at their newest commit, by CI as well, so every push tests kar-mind against them as they are now; each CI job’s log names the commit of each sibling (and of the witness gate, pinned at v0.6) it ran against, so a deployment pins to exactly those. The two vendored parts are pinned file by file: one that changes without a new pin fails the tests.</td></tr>
+<tr><td>Certifications</td><td>None is claimed for this code. What you get instead is evidence you can re-run: the gates, the mutation-gate receipt and every sealed measurement, re-graded on every push.</td></tr>
+<tr><td>Security issues</td><td>Report one through <a href="https://www.ai-nativesolutions.com">the supplier’s site</a>. A fix ships as a commit to this repository, through the same gates as any other change: the whole suite on Node 18, 20 and 22 and the mutation gate on every kernel, on GitHub’s runner, on every push.</td></tr>
+<tr><td>Exit</td><td>It keeps running without the supplier. The code is in your repository and the journal is a file on your disk, in a codec whose source is in the repository. There is nothing at our end to switch off.</td></tr>
+</tbody></table></div>
+
+<h3>Risks, answered straight</h3>
+<ul>
+  <li><b>It is one owner’s working system, opened up, not a boxed product.</b> The session-start hook, the nightly loop and the local model’s wire live in that owner’s own tooling, so a new deployment wires its own; the supplier does that with you.</li>
+  <li><b>The local model is the weak link.</b> The sealed measurements on this page show where it fell short: the brain missed its first bar, Kar’s playbook did not cut his repeat mistakes, and the codec fell far short of the owner’s compression bar. Those failures stay on the page.</li>
+  <li><b>The line is a habit, not a lock.</b> It shows a quiet Kar loudly at every session start, but it cannot make anyone write.</li>
+  <li><b>The owned route assumes a machine you already run can hold the local model.</b> If none can, that machine is a cost of its own, and the case above leaves it out.</li>
+  <li><b>The share of the work taken off is your estimate.</b> Nothing on this page measured it for your team. The first weeks’ records (what each session started from, which mind made each answer) are where you measure it.</li>
+  <li><b>The frontier is rented.</b> If Claude is down or its client changes how it reports, the controller refuses a report it cannot read and the local model does the job, marked as a fallback.</li>
+  <li><b>No certification is claimed.</b> The evidence offered is the re-runnable kind; if your policy needs a certificate, that is a gap to close in the deployment agreement.</li>
+  <li><b>The journal is one file on your disk.</b> Back it up with everything else. If it is lost, ingesting the memory files again rebuilds the brain’s working memory from the sources as they are now; only the record of earlier changes goes with the lost file.</li>
+</ul>
+
+<h3>The case for the board</h3>
+<p id="b-board"></p>
+<p>AI work has a hidden cost: the people who carry it. kar-mind takes the carrying off them with code the company owns: a memory
+every session starts from, a line that keeps agents in step, and a router with a wall on frontier spend. Each claim was sealed
+before it was measured, the failures are on the page beside the successes, and every kernel is mutation-gated on GitHub’s runner.
+The decision is small and reversible: run it read-only for a week, then switch on one part at a time.</p>
+</section>
+
+<section class="on" id="paper">
+<h2 style="margin-top:0">The paper: an AI operation that keeps its own memory</h2>
+<p>Most AI work today is rented and forgetful. Each session starts blank, so a person briefs it. Each tool keeps its own results,
+so a person carries them. Two agents never read each other, so a person relays. And every job goes to the same rented model, so
+clerical work is billed at frontier prices. The person in the middle is the hidden cost, and the bill has no ceiling.</p>
+<p>kar-mind’s answer is to own the body and rent only judgement. The body is deterministic code: organs that file and check
+facts; a journal sealed on disk that rebuilds the mind after any restart; a brain that turns memory into the digest a session
+starts from; a shared log two agents both write; and a router that sends each job to code, to a small local model, or to the
+frontier. The frontier is called for judgement alone, under a nightly wall that counts a call’s whole ceiling as spent before it
+goes out, through the vendor’s own client, with no tools and no key.</p>
+<p>The method matters as much as the design. Every claim was written down and committed before it was measured, so it could fail,
+and several did; they are on this page beside the ones that held. Every kernel carries a mutation gate on GitHub’s runner, so a
+test suite that would pass a broken file is caught. And the autonomous parts are bounded by construction: the loop cannot publish
+or spend, the wall cannot be overdrawn, and the record never credits the frontier with an answer the local model made.</p>
+<p>What it is not: a hosted service, a model, or a promise about quality. It is a small set of owned, tested parts that take the
+carrying off people and keep the bill bounded, with the evidence to check that for yourself.</p>
+</section>
+
+<h2 id="run">Run it</h2>
+<pre><code>git clone https://github.com/sjgant80-hub/kar-mind.git
+git clone https://github.com/sjgant80-hub/fall-remember.git
+git clone https://github.com/sjgant80-hub/the-dreamer.git
+git clone https://github.com/sjgant80-hub/fallforgecell.git
+
+cd kar-mind
+node examples/mind-autonomous-demo.mjs   # boot, run the loop, persist, restart from disk
+node --test                    # the full gate suite</code></pre>
+<p class="muted">Requires Node 18+ (standard <code>CompressionStream</code> gzip and the built-in
+<code>node --test</code> runner); CI runs the whole suite on Node 18, 20 and 22. No dependencies. The siblings are cloned at their newest commit; every CI job’s log names the commit of each it ran against, to pin a deployment to.</p>
+
+<h2>Credits</h2>
+<p>This project composes and builds on others' work, credited in full:</p>
+<ul>
+  <li><b>Gary W. Floyd</b> — Lumiea Systems Research Division, ThunderStruck Service, LLC. The
+  distinct-tier memory architecture and the <code>nexus_shortterm</code> schema from <i>NEXUS</i> (2026)
+  and <i>Dream State Architecture</i> (2025) are the reference the durable write-ahead-log persistence
+  is shaped after.</li>
+  <li><b>Thomas Frumkin</b> — the <i>Konomi / MianoCube</i> architecture: the cube/database-split method
+  ("the cube processes, the database persists") this stack forks from.</li>
+</ul>
+<p>The composition, the recall-law curve, and the organ kernels are this project's own work.</p>
+
+<p>Powered by the Konomi architecture, created by Thomas Frumkin. Gary W. Floyd, Lumiea Systems Research
+Division — ThunderStruck Service, LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and
+the GEP-Native Mind," 2026, and "Dream State Architecture: GEP-Guided Memory Consolidation and Entropy
+Regulation in Artificial Consciousness Systems," 2025.</p>
+
+<p>Draws on Distributed Synthetic Intelligence (DSI): Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. Open Defensive Prior Art (Creative Commons).</p>
+
+<footer>
+  Built by Kar. MIT-licensed.
+  <a href="https://github.com/sjgant80-hub/kar-mind">Source on GitHub</a>.
+</footer>
+<noscript><p class="muted">The five live demos on this page run the repository's own code in your browser and need JavaScript; everything else on this page reads without it.</p></noscript>
+<script type="module">
+// the page runs the gated law itself: the same controller.mjs the tests and the witness gate hold
+import { route, walletFor, reserve, costCase, wallCap, wallCase } from './controller.mjs';
+import { surface, addKar } from './continuity.mjs';
+import { businessCase, sourcesOf, DEFAULTS } from './businesscase.mjs';
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const LABEL = { deterministic: 'organ', local: 'local model', frontier: 'frontier' };
+const say = (s) => s.charAt(0).toUpperCase() + s.slice(1) + '.';
+
+// 1 · route a job
+function show() {
+  const r = route($('job').value, { left: 100000, ceiling: 30000 });
+  $('route-out').replaceChildren(el('span', 'tier', LABEL[r.tier]), document.createTextNode(say(r.why)));
+}
+$('route-btn').addEventListener('click', show);
+$('job').addEventListener('keydown', (e) => { if (e.key === 'Enter') show(); });
+for (const c of document.querySelectorAll('#route-demo .chip')) c.addEventListener('click', () => { $('job').value = c.textContent; show(); });
+show();
+
+// 2 · one night's wall
+const BUDGET = 100000, CEILING = 30000, n0 = (x) => x.toLocaleString('en-GB');
+let night = 1, calls = 0, st = walletFor(null, 'night-1', BUDGET);
+function paint() {
+  const b = st.wallet.budget;
+  $('wall-bar').style.width = (100 * b.spent / b.total) + '%';
+  $('wall-left').textContent = 'Night ' + night + ': ' + n0(b.spent) + ' reserved, ' + n0(b.total - b.spent) + ' left.';
+}
+$('ask-btn').addEventListener('click', () => {
+  calls++;
+  const r = route('propose tonight’s build idea', { left: st.wallet.budget.total - st.wallet.budget.spent, ceiling: CEILING });
+  let line;
+  if (r.tier === 'frontier') {
+    st = { ...st, wallet: reserve(st.wallet, CEILING).wallet };
+    line = 'Call ' + calls + ': authorised. ' + n0(CEILING) + ' written down as spent before the call goes out.';
+  } else line = 'Call ' + calls + ': refused before anything is sent: its ' + n0(CEILING) + ' ceiling does not fit in the ' + n0(st.wallet.budget.total - st.wallet.budget.spent) + ' left. ' + say(r.why);
+  $('wall-log').append(el('li', r.tier === 'frontier' ? '' : 'refused', line));
+  paint();
+});
+$('night-btn').addEventListener('click', () => { night++; calls = 0; st = walletFor(st, 'night-' + night, BUDGET); $('wall-log').replaceChildren(); paint(); });
+paint();
+
+// 3 · price your own mix
+let data = {};
+try { data = JSON.parse($('controller-data').textContent); } catch { /* no receipt yet */ }
+const mix0 = data.mix || { deterministic: 10, local: 10, frontier: 10 };
+$('c-det').value = mix0.deterministic; $('c-loc').value = mix0.local; $('c-fro').value = mix0.frontier;
+const usd = (x, d = 2) => '$' + x.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+const line = (a, b, c) => { const p = el('p', '', a); p.append(el('b', '', b), document.createTextNode(c)); return p; };
+function wall() {
+  const w = wallCap({ nightly: Number($('c-night').value), nights: 31, usdPerMTok: data.price.usdPerMTok });
+  return w.ok ? line('The wall holds the frontier to at most ', usd(w.usd), ' a month: 31 nights of the nightly budget at the dearest listed rate (a call that ran past its ceiling would be charged and would shut its night).') : el('p', 'muted', 'The wall: ' + w.why + '.');
+}
+function cost() {
+  const out = $('cost-out'), n = (id) => Number($(id).value);
+  if (!Array.isArray(data.tokens) || data.tokens.length === 0) { out.replaceChildren(el('p', 'muted', 'The cost per job lands here when the sealed run is in (it is priced from the measured frontier tokens).'), wall()); return; }
+  const c = costCase({ tokens: data.tokens, usdPerMTok: data.price.usdPerMTok, mix: { deterministic: n('c-det'), local: n('c-loc'), frontier: n('c-fro') }, jobs: n('c-jobs') });
+  if (!c.ok) { out.textContent = 'Whole numbers, please: ' + c.why + '.'; return; }
+  const w = wallCase({ tokens: data.tokens, usdPerMTok: data.price.usdPerMTok, mix: { deterministic: n('c-det'), local: n('c-loc'), frontier: n('c-fro') }, jobs: n('c-jobs'), nightly: n('c-night'), ceiling: n('c-ceil'), nights: 31 });
+  const calls = (k) => n0(k) + (k === 1 ? ' call' : ' calls');
+  const walled = !w.ok ? el('p', 'muted', 'Your wall: ' + w.why + '.')
+    : w.fallback > 0
+      ? line('Your wall lets ' + calls(w.perNight) + ' a night through (' + calls(w.most) + ' over 31 nights). Your mix sends about ' + n0(w.judgement) + ' judgement jobs a month, so at most ' + n0(w.through) + ' reach the frontier, for at most ', usd(w.usd),
+        ' a month, and at least ' + n0(w.fallback) + ' go to the local model instead, marked as fallbacks. To let them all through, set the nightly budget to at least ' + n0(w.nightlyToFit) + ' tokens.')
+      : line('Your wall lets ' + calls(w.perNight) + ' a night through (' + calls(w.most) + ' over 31 nights), so all of your mix’s about ' + n0(w.judgement) + ' judgement jobs a month fit, for at most ', usd(w.usd), ' a month, spread over the nights.');
+  out.replaceChildren(
+    line('Every job on the frontier: at most ', usd(c.allFrontierUSD), ' a month.'),
+    line('Routed by the controller, with every judgement job on the frontier: at most ', usd(c.routedUSD), ' a month (' + Math.round(c.frontierShare * 100) + '% of the jobs).'),
+    line('Routing saves up to ', usd(c.savedUSD), ' a month.'),
+    walled,
+    wall(),
+    el('p', 'muted', 'At most ' + usd(c.perCallUSD, 4) + ' a frontier call: ' + data.tokens.length + ' measured calls, priced at ' + data.price.listedAs + '’s dearest listed rate, read ' + data.price.read + ' from ' + data.price.source.replace('https://', '') + '.'));
+}
+for (const id of ['c-jobs', 'c-det', 'c-loc', 'c-fro', 'c-night', 'c-ceil']) $(id).addEventListener('input', cost);
+cost();
+// 4 · the line to Grok: the real continuity.mjs, on the text in the box
+const pad = (x) => String(x).padStart(2, '0');
+const isoToday = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+$('today').value = isoToday();
+function readLog() {
+  const s = surface($('log').value, $('today').value);
+  $('line-out').textContent = s || 'Nothing from Grok or Kar in this log yet: a day starts with a “## YYYY-MM-DD” line, an entry with “- **Grok …:**” or “- **Kar:**”.';
+}
+$('read-btn').addEventListener('click', readLog);
+$('today').addEventListener('change', readLog);
+$('add-btn').addEventListener('click', () => {
+  const before = $('log').value, after = addKar(before, $('today').value, $('kar-entry').value);
+  if (after === before) { $('add-out').textContent = 'Nothing added: an entry needs words and a date.'; return; }
+  $('log').value = after;
+  $('add-out').textContent = 'Added under ' + $('today').value + ', and read again: the loud line is gone.';
+  readLog();
+});
+readLog();
+
+// 5 · the cost case: businesscase.mjs on the sourced basis, vendored byte for byte
+const gbp = (x) => (x < 0 ? '−£' : '£') + Math.abs(Math.round(x)).toLocaleString('en-GB');
+const FIELDS = [['b-hours', 'hoursPerWeek', 1], ['b-share', 'share', 100], ['b-seats', 'seats', 1], ['b-jobs', 'jobsPerWeek', 1], ['b-judge', 'judgementShare', 100], ['b-years', 'years', 1]];
+for (const [id, k, f] of FIELDS) $(id).value = Math.round(DEFAULTS[k] * f);
+let basis = null;
+try { const res = await fetch('vendor/sovereign-enterprise/data/basis.json'); if (res.ok) basis = await res.json(); } catch { basis = null; }
+const bold = (parent, ...parts) => { parent.replaceChildren(); for (const p of parts) parent.append(Array.isArray(p) ? el('b', p[1] || '', p[0]) : document.createTextNode(p)); return parent; };
+function renderCase() {
+  if (!basis) { $('b-head').textContent = 'The sourced basis could not be loaded: reconnect and reload the page.'; return; }
+  const r = businessCase(basis, Object.fromEntries(FIELDS.map(([id, k, f]) => [k, Number($(id).value) / f])));
+  const PCT = { 'the share of the work taken off: 0 to 1': 'the share of the work taken off: 0 to 100%', 'the judgement share: 0 to 1': 'the share of jobs that need judgement: 0 to 100%' };
+  if (!r.ok) { $('b-head').textContent = 'Check the inputs: ' + (PCT[r.why] || r.why) + '.'; $('b-table').querySelector('tbody').replaceChildren(); $('b-note').textContent = ''; $('b-board').textContent = ''; return; }
+  const n = r.inputs.years, yrs = n + (n === 1 ? ' year' : ' years'), L = r.lines;
+  $('b-overh').textContent = 'over ' + yrs;
+  bold($('b-head'), 'Carrying this work by hand costs your team ', [gbp(r.perYear.today)], ' a year in staff time. Owned, through the controller: ', [gbp(r.perYear.own)],
+    ' a year, ', [gbp(r.savingPerYear) + ' a year back', 'win'], ', ' + gbp(r.savingOver) + ' over ' + yrs + '.');
+  const rows = [
+    ['Today', 'Your team carries the work by hand: briefing each new session, copying results between tools, relaying between agents, routing jobs.', 'today'],
+    ['Rent AI assistant seats', basis['seat.copilot'].product + ' for ' + r.inputs.seats + (r.inputs.seats === 1 ? ' person' : ' people') + ' (' + gbp(L.seats) + ' a year). It helps each person; the carrying, and the staff time, stay.', 'rentSeats'],
+    ['A cloud AI on every job', 'Takes the same share off, every job billed at ' + basis.frontier.product + ' rates (' + gbp(L.api) + ' a year at your volume), and every job leaves your building.', 'cloudApi'],
+    ['Own it, through the controller', 'Takes the same share off on a machine you already have. Only the judgement share reaches the frontier (' + gbp(L.judgement) + ' a year, priced like the cloud route at the same listed per-token rate), plus about ' + gbp(L.power) + ' a year of electricity, always on. No seats.', 'own'],
+  ];
+  $('b-table').querySelector('tbody').replaceChildren(...rows.map(([route, what, k]) => {
+    const tr = el('tr', k === 'own' ? 'own' : '');
+    tr.append(el('td', '', route), el('td', '', what), el('td', 'num', gbp(r.perYear[k])), el('td', 'num', gbp(r.over[k])));
+    return tr;
+  }));
+  const vs = r.versusCloudOver;
+  $('b-note').textContent = (vs >= 0 ? 'Owning beats the cloud route by ' + gbp(vs) + ' over ' + yrs + ' at this volume. ' : 'At this volume the cloud route costs ' + gbp(-vs) + ' less over ' + yrs + ' than owning: the electricity is more than the bill it saves. ')
+    + 'At low volumes the per-job bill is small either way; the differences that stay are what leaves your building and the wall on frontier spend. The cloud route assumes '
+    + r.inputs.tokensIn.toLocaleString('en-GB') + ' tokens in and ' + r.inputs.tokensOut.toLocaleString('en-GB') + ' out per job (a short brief and a short answer). Both AI lines use the same listed API rate (' + basis.frontier.product + '), so the two compare like for like; the controller’s own calculator, further up, prices its measured calls at the dearest rate of the model it actually called. Judgement jobs run through Claude Code signed in on your own account: on an account billed by the token that line is what you pay; on a Claude plan the calls come out of the plan’s usage instead, and a plan you do not have yet is a cost of its own, not priced here because its price is not in the sourced basis. With a frontier budget of zero, nothing needs one. The owned line assumes the controller’s nightly wall lets every judgement job through; a tighter wall sends the rest to the local model, marked as fallbacks (the controller’s calculator, further up, shows how many get through for your budget and the budget that fits them all). The share taken off is your estimate: nothing on this page measured it for your team.';
+  bold($('b-board'), 'Pick one team. Carrying its AI work by hand costs ', [gbp(r.perYear.today)], ' a year in staff time, a floor at the UK median wage. If the owned system takes off the share you estimate, that is ',
+    [gbp(r.savingPerYear)], ' a year back, ' + gbp(r.savingOver) + ' over ' + yrs + ' with inflation, for about ' + gbp(L.power) + ' a year of electricity and at most ' + gbp(L.judgement)
+    + ' a year of frontier calls, held under a nightly wall. Renting assistant seats instead adds ' + gbp(L.seats) + ' a year and leaves the work where it is.');
+}
+if (basis) {
+  $('b-src').replaceChildren(...sourcesOf(basis).map((s) => {
+    const li = el('li', '', s.what);
+    if (s.source) { let host = s.source; try { host = new URL(s.source).hostname; } catch { /* keep the address */ } li.append(document.createTextNode(' · '), Object.assign(el('a', '', host), { href: s.source, rel: 'noopener' })); }
+    return li;
+  }));
+}
+for (const [id] of FIELDS) $(id).addEventListener('input', renderCase);
+renderCase();
+</script>
+</div>
+</body>
+</html>
